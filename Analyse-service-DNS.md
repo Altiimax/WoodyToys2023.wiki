@@ -1,1 +1,3 @@
-Analyse du service DNS
+# Identification des besoins
+
+- Résolution DNS
