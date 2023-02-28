@@ -15,6 +15,7 @@
 - Argumenter les avantages inconvénients 
 - Documenter le choix effectué
   => 3 serveurs séparés, SOA publique en DMz, SOA privé et résolveur en DMZ
+  => Le résolveur et le SOA interner en Trusted Zone ont le même rôle, ils peuvent donc être regroupé sur le même serveur
 
 ## Choix du logiciel
 ### Critères de choix (se reférer à Wikipedia)
