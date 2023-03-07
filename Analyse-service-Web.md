@@ -1,8 +1,5 @@
 # 1. Identification des fonctionnalités depuis le CdC 
-- Résolution DNS pour les employés, non dépendante d'un fournisseur. 
-- Résolution des noms internes
-- Résolution pour les services publics
-- Solution en phase avec les démarches de développement durable
+
 
 # 2. Identification des besoins techniques
 Pour répondre aux besoins identifiés plus haut, il faudra mettre en place les éléments techniques suivants : 
@@ -24,28 +21,25 @@ Il faut donc :
     - Un seul logiciel pour tous les rôles, ou bien différents logiciels, chacun adapté spécifiquement au rôle considéré? 
 
 # 3. Choix d'architecture
-## 3.1.  Zones et domaines
+## 3.1.  Alternatives possibles
+Pour le web : Positionnement et communication serveurs web / DB, utilisation éventuelle de proxy, ...
+
+## 3.2. Justification du choix posé
 
 
-## 3.2. Agencement des serveurs
+## 3.3 Schéma d'architecture de la solution
 
 
-## 3.3.  Redondance des serveurs DNS
-
-
-## 3.4 Schéma d'architecture de la solution
-
-
-# 4. Sélection du logiciel serveur DNS 
+# 4. Choix des solutions logicielles
 ## 4.1. Identification des critères de sélection
 Sur base des besoins identifiés et des choix architecturaux posés, il faut identifier les critères sur lesquels le choix du logiciel serveur va être basé.  
 
   
-## 4.2. Identification de candidats
+## 4.2. Identification des solutions possibles
 Les logiciels DNS sont nombreux [7], mais certains se démarquent sensiblement : 
 
 
-## 4.3. Comparatif des logiciels serveurs DNS
+## 4.3. Classification des solutions identifiées en regard des critères, sur base d'éléments factuels référencés
 Les données de ce tableau sont principalement extraites de la page Wikipedia fournissant un comparatif complet des serveurs DNS [7].  Nous n'avons gardé que les critères pertinents dans le cadre de la demande du client.  
 
 Pour le critère de maintenance, un "Oui" signifie qu'il y a au moins une release récente (dans les 2-3 derniers mois), et que les releases mineures se succèdent à un rythme régulier (tous les quelques mois), avec des bug fixes éventuels entre deux releases.  
@@ -61,7 +55,7 @@ PowerDNS | Séparé | Ok | Oui | Ok | Ok | Ok
 
 Remarque : Idéalement, chaque case du tableau devrait proposer au moins une source pour remonter l'information. Par exemple, pour le critère concernant les releases, un lien vers la liste des versions avec leurs dates de sortie est nécessaire.    
 
-## 4.4. Choix du logiciel répondant au besoin client
+## 4.4. Présentation du choix et justification de la solution sélectionnée
 
 
 # 5. Indications pour la configuration
