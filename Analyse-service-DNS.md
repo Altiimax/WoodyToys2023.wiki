@@ -49,7 +49,14 @@ Nous choisissons donc ici de prévoir un serveur SOA secondaire pour la zone pub
 
 Pour la zone interne, un serveur secondaire pourrait également être intéressant.  On pourrait imaginer de l'héberger sur le SOA publique pour profiter d'un serveur DNS existant dans l'entreprise.  Cependant, comme mentionné plus haut, il est dangereux d'héberger es données DNS privées sur un serveur accessible publiquement [2].  Il faudrait donc déployer un second serveur SOA/résolveur dans la Trusted Zone, ou, encore mieux, dans un subnet séparé afin de maximiser la redondance.  
 
-## 3.4
+## 3.4 Schéma d'architecture de la solution
+Le schéma réseau du service DNS de l'entreprise WoodyToys, présenté à la figure 1, s'organise autour de trois zones : Une zone DMZ, une zone Trusted (serveurs internes) et une zone "Utilisateurs", reprenant les postes clients. 
+
+Dans la zone DMZ, nous plaçons un SOA primaire contenant les RRs de la zone publique.  Ce SOA servira à fournir la résolution de noms pour les services publics de l'entreprise aux utilisateurs Internet.  Ce SOA primaire sera renforcé par un SOA secondaire placé dans le réseau du partenaire de WoodyToys.  
+
+Dans la zone Trusted, nous plaçons le serveur DNS interne (résolveur/SOA interne).  Il contiendra les RRs des serveurs et machines internes (zone internal.woodytoys.be), ainsi que les RRs "privés" des services publics (woodytoys.be).  Ce serveur n'acceptera de requête que depuis les postes utilisateurs de l'entreprise.  
+
+Des serveurs secondaires ont été également ajoutés à cette architecture (en vert clair), pour apporter de la redondance aux serveurs primaires (vert plus foncé). Le SOA public secondaire est placé dans un autre domaine partenaire, tandis que le serveur DNS (SOA interne/résolveur) secondaire est placé dans un subnet séparé du serveur primaire (on a représenté ici une zone "Backup" générique). 
 
 # 4. Sélection du logiciel serveur DNS 
 ## 4.1. Identification des critères de sélection
