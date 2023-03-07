@@ -27,8 +27,6 @@ Il faut donc :
 ## 3.1.  Zones et domaines
 L'entreprise possède le nom de domaine woodytoys.be, et souhaite le conserver.  Il n'y a donc pas lieu de remettre ce choix en question. 
 
-Notez ici l'utilisation des numéros [x], qui sont des références à la bibliographie, le numéro identifiant la source de l'information citée juste avant.  
-
 Concernant la zone interne, les bonnes pratiques ne sont pas claires sur le sujet, comme présenté par S. Bortzmeyer dans son blog [1].  On pourrait utiliser un nom de domaine avec un TLD non enregistré, comme par exemple woodytoys.internal ou woodytoys.lab ou bien suivre la suggestion de Bortzmeyer [1] en définissant un sous-domaine interne.  
 
 Nous prendrons donc cette seconde option : internal.woodytoys.be. 
@@ -113,18 +111,18 @@ Nous choisirons donc Bind, pour sa polyvalence et son respect de l'ensemble des 
 Lors de la configuration des services conformément à la solution choisie, les étapes suivantes devront être implémentées : 
 
 1. Serveur DNS Interne (SOA + résolveur) :    
-- Restriction des requêtes aux adresses IP des postes clients de l'entreprise
-- Récursion autorisée pour les postes clients
-- Définition de la zone interne avec les services internes
-- Définition de la zone public avec les services publics, accessibles depuis leurs IP internes
-- Définition des zones reverses
+    - Restriction des requêtes aux adresses IP des postes clients de l'entreprise
+    - Récursion autorisée pour les postes clients
+    - Définition de la zone interne avec les services internes
+    - Définition de la zone public avec les services publics, accessibles depuis leurs IP internes
+    - Définition des zones reverses
 2. Serveur DNS public : 
-- N'accepte les requêtes que depuis l'extérieur
-- Pas de récursion
-- Définition de la zone public avec les services publics accessible via l'IP publique de l'entreprise (ou les IPs le cas échéant). 
+    - N'accepte les requêtes que depuis l'extérieur
+    - Pas de récursion
+    - Définition de la zone public avec les services publics accessible via l'IP publique de l'entreprise (ou les IPs le cas échéant). 
 3. Serveurs secondaires : 
-- Configurer le transfert de zone sur les zones primaires, en limitant à l'IP du serveur secondaire
-- Configurer les serveurs secondaires avec restrictions des requêtes aux clients autorisés.  
+    - Configurer le transfert de zone sur les zones primaires, en limitant à l'IP du serveur secondaire
+    - Configurer les serveurs secondaires avec restrictions des requêtes aux clients autorisés.  
 
 # Bibliographie
 Notez le format de cette bibliographie :  
