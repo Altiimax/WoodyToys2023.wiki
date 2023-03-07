@@ -1,21 +1,55 @@
 # 1. Identification des fonctionnalités depuis le CdC 
-
-- Résolution DNS complète non dépendante d'un fournisseur
-- Gestion de la zone DNS privée (intranet et services internes)
-- Gestion de la zone DNS publique 
-  => woodytoys.be
+- Résolution DNS pour les employés, non dépendante d'un fournisseur. 
+- Résolution des noms internes
+- Résolution pour les services publics
+- Solution en phase avec les démarches de développement durable
 
 # 2. Identification des besoins techniques
-- Serveur pouvant tenir le rôle de résolveur
-- Serveur pouvant tenir le rôle de SOA
-- Location de nom de domaine auprès d'un registar
+Pour répondre aux besoins identifiés plus haut, il faudra mettre en place les éléments techniques suivants : 
+
+- Un serveur DNS avec le rôle de résolveur.  Un système de cache est souhaitable pour économiser la bande passante. 
+- Un nom de domaine public
+- Un nom de zone interne
+- Un serveur DNS responsable de la zone interne 
+- Un serveur DNS responsable de la zone publique     
+    - Note importante : la zone publique doit être accessible de l'extérieur (Internet) mais également depuis l'intérieur (employés).  La résolution des noms des services publics pourrait différer dans chacun de ces deux cas.   
+
+Il faut donc : 
+
+1. Choisir un nom de zone
+2. Choisir un agencement physique des trois rôles dans le schéma réseau global de l'entreprise (architecture).  
+    - Combien de "serveurs" ?  Un seul pour les trois rôles?  Trois, un pour chaque rôle?  Ou une solution intermédiaire?  
+    - Quelles sont les possibilités de redondance pour garantir la robustesse du service?  
+3. Sélectionner un ou des logiciels pouvant assurer le rôle de serveur récursif et/ou autoritaire
+    - Un seul logiciel pour tous les rôles, ou bien différents logiciels, chacun adapté spécifiquement au rôle considéré? 
 
 # 3. Choix d'architecture
-- Lister les possibilitées
-- Argumenter les avantages inconvénients 
-- Documenter le choix effectué
-  => 3 serveurs séparés, SOA publique en DMz, SOA privé et résolveur en DMZ
-  => Le résolveur et le SOA interner en Trusted Zone ont le même rôle, ils peuvent donc être regroupé sur le même serveur
+## 3.1.  Zones et domaines
+L'entreprise possède le nom de domaine woodytoys.be, et souhaite le conserver.  Il n'y a donc pas lieu de remettre ce choix en question. 
+
+Notez ici l'utilisation des numéros [x], qui sont des références à la bibliographie, le numéro identifiant la source de l'information citée juste avant.  
+
+Concernant la zone interne, les bonnes pratiques ne sont pas claires sur le sujet, comme présenté par S. Bortzmeyer dans son blog [1].  On pourrait utiliser un nom de domaine avec un TLD non enregistré, comme par exemple woodytoys.internal ou woodytoys.lab ou bien suivre la suggestion de Bortzmeyer [1] en définissant un sous-domaine interne.  
+
+Nous prendrons donc cette seconde option : internal.woodytoys.be. 
+
+## 3.2. Agencement des serveurs
+Nous avons identifié différents rôles à assurer : un résolveur/cache, un rôle SOA pour la zone interne, et un rôle SOA Pour la zone publique.  
+
+- Un seul serveur pour les trois rôles : cette solution permet de simplifier la gestion du service puisque tout est centralisé.  Par contre, au niveau sécurité, placer des informations liées à la zone interne sur un serveur accessible de l'extérieur n'est pas du tout une bonne idée [2].  
+- Trois serveurs séparés sont envisageables et permettent de bien isoler chaque rôle, ce qui est intéressant pour la sécurité.  Cela nécessite par contre de maintenir trois configurations séparées.  Au niveau hardware, avec la virtualisation, ce choix n'est par contre pas problématique.  Dans cette solution, on place un serveur SOA responsable de la zone publique en DMZ [3], afin de répondre aux requêtes provenant d'Internet pour les services publics.  Les deux autres rôles (SOA interne et résolveurs) seront placés dans la zone interne sécurisée (Trusted Zone) avec les autres serveurs internes.  Le SOA interne se chargera de répondre aux requêtes concernant soit la zone interne, soit la zone publique, mais en répondant sur base de l'adressage IP interne afin de permettre aux postes internes d'accéder à ces services sans devoir sortir par l'Internet. 
+- Une troisième possibilité consiste à regrouper le résolveur et le SOA interne sur le même serveur.  En effet, ces deux services répondent a priori aux mêmes clients, et sont localisés au même endroits. Ils ont donc des contraintes de sécurité identiques.  Ce regroupement permettra de simplifier la configuration.  C'est le choix que nous sélectionnerons ici.  
+
+## 3.3.  Redondance des serveurs DNS
+Un serveur autoritaire fournit un service critique, puisque la joignabilité de l'ensemble des services de l'entreprise dépend de lui.  Il est donc important, pour des raisons de robustesse, de fournir de la redondance, surtout pour les zones routables publiquement.  La présence d'au moins deux serveurs par zone est d'ailleurs requises par le RFC1035 [4].  
+
+Au niveau des serveurs SOA, cela est possible par la configuration de serveurs primaires/secondaires [2] : Un serveur principal (maître) connaît la zone, et peut, via un transfert de zone, synchroniser le serveur secondaire (esclave). Idéalement, le serveur secondaire doit se trouver à un autre endroit physique que le serveur primaire, pour éviter les pannes conjointes.  Une bonne pratique est d'héberger le serveur secondaire dans un autre domaine que le domaine de l'entreprise [5]. 
+
+Nous choisissons donc ici de prévoir un serveur SOA secondaire pour la zone publique dans une autre zone.  Cette zone sera celle d'une entreprise partenaire ayant accepté de jouer ce rôle.    
+
+Pour la zone interne, un serveur secondaire pourrait également être intéressant.  On pourrait imaginer de l'héberger sur le SOA publique pour profiter d'un serveur DNS existant dans l'entreprise.  Cependant, comme mentionné plus haut, il est dangereux d'héberger es données DNS privées sur un serveur accessible publiquement [2].  Il faudrait donc déployer un second serveur SOA/résolveur dans la Trusted Zone, ou, encore mieux, dans un subnet séparé afin de maximiser la redondance.  
+
+## 3.4
 
 # 4. Sélection du logiciel serveur DNS 
 ## 4.1. Identification des critères de sélection
