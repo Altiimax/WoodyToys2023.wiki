@@ -15,23 +15,27 @@
 - Avoir un courrielleur web pour consulter depuis une page internet partout dans le monde
 
 ## Sélection des logiciels
-### Identification des critères de sélection
+### Critères de sélection
 Nous aurons besoin de logiciels permettant de configurer nos Mail Transport Agent (MTA) pour l'envoi et Mail Delivery Agent (MDA) pour la réception.  
 Un serveur web sera également nécessaire afin de profiter du courrielleur web.    
 De plus, une couche sécurité supplémentaire viendra vérifier les spams et autres virus possibles.
 ### Identification des candidats
 MTA:
 - Sendmail (devenu Proofpoint) est un des MTA les plus anciens et possède beaucoup de limitations par rapport aux concurrents actuel. [4]
-- Postfix
+- Postfix, il a été conçu comme alternative plus rapide, plus sécurisé et moins complexe que Sendmail par Wietse Venema (IBM research). [5]
+- Exim, MTA gratuit développé par l'Université de Cambridge pour des systèmes d'exploitation basés sur Unix.
+- QMail a la même utilité que Sendmail ou Postfix mais il possède une architecture modulaire, comportant un ensemble de commandes simples, selon la règle du KISS (keep it simple and stupid). [6]
 
 MDA:
-
+- Postfix
+- Procmail
+- Dovecot
 
 courriel web:
 
 Sécurité:
 ### Comparatif des solutions
-
+**Mail Transport Agent**
 |Nom|Rôle|Spécifités|Protocoles|
 |---|----|----------|----------:|
 |Postfix|MTA| |587|
@@ -43,4 +47,5 @@ Sécurité:
 [2] Sijin George, [DigitalOcean SMTP blocked – Here’s how to fix it](https://bobcares.com/blog/digitalocean-smtp-blocked/), 22 décembre 2018, consulté le 7 mars 2023  
 [3] Matteo Duò, [How to Choose the Right SMTP Port (Port 25, 587, 465, or 2525)](https://kinsta.com/blog/smtp-port/), 5 octobre 2022, consulté le 7 mars 2023  
 [4] Wikipedia, [Sendmail](https://fr.wikipedia.org/w/index.php?title=Sendmail&oldid=189441629), mis à jour le premier janvier 2022, consulté le 7 mars 2023  
-[5]
+[5] [Postfix](https://www.postfix.org/), consulté le 7 mars 2023  
+[6] qmail, [qmail](https://fr.wikipedia.org/w/index.php?title=Qmail&oldid=201568857), 20 février 2023, consulté le 8 mars 2023
