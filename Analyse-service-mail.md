@@ -30,7 +30,7 @@ MTA:
 MDA:
 - Fetchmail: c'est un agent de récupération mail gratuit supportant tous les protocoles en utilisation sur internet actuellement [7]. Il est souvent employé avec Procmail qui s'occupe de faire le tri de courriels.
 - Dovecot: c'est un serveur IMAP et POP3 conçu pour les systèmes Unix qui a pour principal objectif la sécurité. Il est compatible avec Postfix et Exim nativement. Il supporte les formats mbox et Maildir. Il s'emploie généralement avec une base de données (MariaDB ou MySQL).
-- Courier: tout comme Dovecot, il est compatible avec Exim et Postfix ainsi que QMail. Il supporte Maildir en tant que format de stockage par défaut mais également mailbox.
+- Courier-IMAP: tout comme Dovecot, il est compatible avec Exim et Postfix ainsi que QMail. Il supporte Maildir en tant que format de stockage par défaut mais également mailbox.
 
 Sécurité:
 - SpamAssassin: plateforme anti-spam numéro 1 en open-source, elle utilise des plugins et scripts pour détecter les spams et les ajouter dans une base de données collaborative. 
@@ -43,9 +43,9 @@ Sécurité:
 |Postfix|MTA|Il est l'agent de transfert par défaut d'Ubuntu [8]. Basé sur Sendmail, il est pourtant une alternative plus efficace, sécurisée et facile à administrer. Il possède une liste publique anti-spam par défaut mais il est recommandé de déléguer ce service à un processus tiers comme AssassinSpam.|SMTP|
 |Exim|MTA|Basé initialement sur Smail 3, il a évolué pour devenir un des plus influents agents de distribution. Il dispose d'une intégration facilité  pour anti-spam et anti-virus. Il a cependant une architecture monolithique et une configuration qui peut s'avérer compliqué.|SMTP|
 |QMail|MTA|Il possède une architecture modulaire composée de commandes simples. La plupart de ses qualités sont présentes dans les autres choix listés plus haut exceptés les filtres anti-spam et anti-virus.|SMTP|
-|Fetchmail|MDA|| POP, IMAP, ETRN, ODMR|
-|dovecot|MDA|| POP3, IMAP|
-|Courier|MTA/MDA|| SMTP, IMAP, POP3, SMAP |
+|Fetchmail + Procmail|MTA/MDA|Fetchmail est un MTA alors que Procmail est un MDA. Le premier sert à récupérer le courriel tandis que le second se charge de trier grâce à des filtres appelés "recettes" [9]. Procmail est un programme stable mais délaissé depuis 2001 (information trouvée uniquement sur Wikipedia).| SMTP, POP, IMAP, ETRN, ODMR|
+|dovecot|MDA|Il s'agit d'un programme très réputé pour sa sécurité. Il dispose de nombreux outils très intéressants comme : l'auto-optimisation des indexs, l'authentification flexible, une réparation autonome et automatique des erreurs survenant ainsi qu'un fichier log. Il est officiellement présenté comme un complément à Exim et Postfix sur sa page internet.| POP3, IMAP|
+|Courier-IMAP|MDA|Il s'agit d'une autre combinaison célèbre de Postfix/Exim/QMail. Courier peut installer en tant que paquets indépendants le webmail, le filtre anti-spam ainsi que le serveur IMAP sur d'autres serveurs mail.| IMAP, POP3, SMAP, LDAP, SSL |
 
 ### Choix de la solution
 
@@ -57,4 +57,5 @@ Sécurité:
 [5] [Postfix](https://www.postfix.org/), consulté le 7 mars 2023  
 [6] qmail, [qmail](https://fr.wikipedia.org/w/index.php?title=Qmail&oldid=201568857), 20 février 2023, consulté le 8 mars 2023  
 [7] Fetchmail, [Fetchmail](https://www.fetchmail.info/), 26 février 2023, consulté le 8 mars 2023  
-[8] Ubuntu-fr, [Postfix: agent de transfert de courriel (SMTP)](https://doc.ubuntu-fr.org/postfix), dernière modification le 11 septembre 2022, consulté le 9 mars 2023
+[8] Ubuntu-fr, [Postfix: agent de transfert de courriel (SMTP)](https://doc.ubuntu-fr.org/postfix), dernière modification le 11 septembre 2022, consulté le 9 mars 2023  
+[9] Sefran, [Installer un serveur de courriel avec postfix, procmail et fetchmail](https://doc.ubuntu-fr.org/serveur_mail_avec_postfix_et_fetchmail), dernière modification le 2 mars 2023, consulté le 9 mars 2023
