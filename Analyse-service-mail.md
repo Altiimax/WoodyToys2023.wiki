@@ -48,13 +48,37 @@ Sécurité:
 |Courier-IMAP|MDA|Il s'agit d'une autre combinaison célèbre de Postfix/Exim/QMail. Courier peut installer en tant que paquets indépendants le webmail, le filtre anti-spam ainsi que le serveur IMAP sur d'autres serveurs mail.| IMAP, POP3, SMAP, LDAP, SSL |
 
 ### Choix de la solution
+Nous avons décidé d'utiliser Postfix et Dovecot pour le prototype de réseau à fournir à l'entreprise WoodyToys. Postfix est devenu une référence parmi les agents de transport et permet une configuration rapide et plus simple que chez la concurrence. Les Mail Delivery Agent mentionnent également souvent qu'ils sont compatibles avec Postfix, ce qui en fait un avantage non négligeable.  
+Pour le MDA, nous sommes partis vers Dovecot pour ses propositions de sécurité et ses outils autonomes permettant une gestion efficace des problèmes. Courier-IMAP était notre second choix car il est facile à mettre en place, ne nécessite pas de base de données (mais peut très bien intégrer Berkeley DB, MySQL ou PostgreSQL) et est réputé pour son évolutivité horizontale impressionnante.  
+Niveau sécurité, SpamAssassin et ClamAV ont retenu notre attention et sont apparus comme les leaders dans leur catégorie, ils sont utilisés dans énormément d'ensemble de MTA/MDA et sont open-source.
+
+## Instructions de configuration
+Ajouter le serveur mail dans le Resource Record du DNS.  
+Faire en sorte de pouvoir utiliser le service en dehors de l'entreprise.  
+  
+Mail Transport Agent:
+- Modifier les ports pour permettre le trafic sortant (port 25 -> 587 / 465)
+- Définir les adresses de redirection (email forwarding)
+- Autoriser le pare-feu avec les ports nécessaires
+
+Mail Delivery Agent:
+- limiter la taille des mails (25Mo par exemple)
+- Configurer l'authentification
+- Limiter les interfaces d'écoute
+- Configurer l'emplacement du Maildir/Mailbox
+- Activer le chiffrement SSL/TLS
+- Autoriser les ports sur le pare-feu (IMAP:143 - POP3:110)
+
+Sécurité:
+- Avoir un filtre anti-spam fonctionnel (à l'envoi ET à la réception)
+- Pouvoir analyser les emails ainsi que leur dangerosité avec un anti-virus (à l'envoi ET à la réception)
 
 ## Bibliographie
 [1] DigitalOcean, [why is SMTP blocked?](https://docs.digitalocean.com/support/why-is-smtp-blocked/?utm_medium=email&utm_source=newsletter&utm_campaign=july-2022&mkt_tok=MTEzLURUTi0yNjYAAAGF4DHKrtkTlEglJve1k_baYjTDlZw8nJUPJf2IY8E4MCn-ne_bUNq_ObruYBgdLEJaDGssZrXzTUXLvtV3YJQkKdrkHkXw20JMOckkQBn4vw4), 11 janvier 2021, consulté le 7 mars 2023  
 [2] Sijin George, [DigitalOcean SMTP blocked – Here’s how to fix it](https://bobcares.com/blog/digitalocean-smtp-blocked/), 22 décembre 2018, consulté le 7 mars 2023  
 [3] Matteo Duò, [How to Choose the Right SMTP Port (Port 25, 587, 465, or 2525)](https://kinsta.com/blog/smtp-port/), 5 octobre 2022, consulté le 7 mars 2023  
 [4] Wikipedia, [Sendmail](https://fr.wikipedia.org/w/index.php?title=Sendmail&oldid=189441629), mis à jour le premier janvier 2022, consulté le 7 mars 2023  
-[5] [Postfix](https://www.postfix.org/), consulté le 7 mars 2023  
+[5] Postfix, [Postfix](https://www.postfix.org/), consulté le 7 mars 2023  
 [6] qmail, [qmail](https://fr.wikipedia.org/w/index.php?title=Qmail&oldid=201568857), 20 février 2023, consulté le 8 mars 2023  
 [7] Fetchmail, [Fetchmail](https://www.fetchmail.info/), 26 février 2023, consulté le 8 mars 2023  
 [8] Ubuntu-fr, [Postfix: agent de transfert de courriel (SMTP)](https://doc.ubuntu-fr.org/postfix), dernière modification le 11 septembre 2022, consulté le 9 mars 2023  
