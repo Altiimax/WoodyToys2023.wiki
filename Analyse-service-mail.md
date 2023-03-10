@@ -16,7 +16,6 @@
 ## Sélection des logiciels
 ### Critères de sélection
 Nous aurons besoin de logiciels permettant de configurer nos Mail Transport Agent (MTA) pour l'envoi et Mail Delivery Agent (MDA) pour la réception.  
-Un serveur web sera également nécessaire afin de profiter du courrielleur web.    
 De plus, une couche sécurité supplémentaire viendra vérifier les spams et autres virus possibles.  
 Les logiciels doivent tous pouvoir tourner sur Linux car ils seront conteneurisés.
 
@@ -38,9 +37,15 @@ Sécurité:
 - ClamAV: un logiciel antivirus pour systèmes UNIX, utilisé également avec les serveurs de courriels.
 
 ### Comparatif des solutions
-|Nom|Rôles|Spécifités|Protocole(s)|
-|---|---|---|---:|
-|Postfix|MTA| |587|
+|Nom|Rôle|Spécifités|Protocoles|
+|---|---|---|---|
+|Sendmail|MTA|Ancien leader en serveur de messagerie, Sendmail perd en popularité depuis l'arrivée de nouveaux concurrents plus simples et performants mais surtout plus rapides.|SMTP|
+|Postfix|MTA|Il est l'agent de transfert par défaut d'Ubuntu [8]. Basé sur Sendmail, il est pourtant une alternative plus efficace, sécurisée et facile à administrer. Il possède une liste publique anti-spam par défaut mais il est recommandé de déléguer ce service à un processus tiers comme AssassinSpam.|SMTP|
+|Exim|MTA|Basé initialement sur Smail 3, il a évolué pour devenir un des plus influents agents de distribution. Il dispose d'une intégration facilité  pour anti-spam et anti-virus. Il a cependant une architecture monolithique et une configuration qui peut s'avérer compliqué.|SMTP|
+|QMail|MTA|Il possède une architecture modulaire composée de commandes simples. La plupart de ses qualités sont présentes dans les autres choix listés plus haut exceptés les filtres anti-spam et anti-virus.|SMTP|
+|Fetchmail|MDA|| POP, IMAP, ETRN, ODMR|
+|dovecot|MDA|| POP3, IMAP|
+|Courier|MTA/MDA|| SMTP, IMAP, POP3, SMAP |
 
 ### Choix de la solution
 
@@ -51,4 +56,5 @@ Sécurité:
 [4] Wikipedia, [Sendmail](https://fr.wikipedia.org/w/index.php?title=Sendmail&oldid=189441629), mis à jour le premier janvier 2022, consulté le 7 mars 2023  
 [5] [Postfix](https://www.postfix.org/), consulté le 7 mars 2023  
 [6] qmail, [qmail](https://fr.wikipedia.org/w/index.php?title=Qmail&oldid=201568857), 20 février 2023, consulté le 8 mars 2023  
-[7] Fetchmail, [Fetchmail](https://www.fetchmail.info/), 26 février 2023, consulté le 8 mars 2023
+[7] Fetchmail, [Fetchmail](https://www.fetchmail.info/), 26 février 2023, consulté le 8 mars 2023  
+[8] Ubuntu-fr, [Postfix: agent de transfert de courriel (SMTP)](https://doc.ubuntu-fr.org/postfix), dernière modification le 11 septembre 2022, consulté le 9 mars 2023
