@@ -4,26 +4,28 @@ L'entreprise WoodyToys souhaite mettre en place un site web disponible publiquem
   
 Le client désire également mettre en place un site de vente en ligne destiné à son réseau B2B. Ce site web devra quant à lui être dispoible à l'adresse [b2b.woodtoys.be](b2b.woodtoys.be). Celui-ci sera un site dynamique développé en PHP/MySQL.  
 
-Enfin, Woodytoys veut disposer d'un site de gestion interne (ERP) pour son entreprise. 
+Enfin, Woodytoys veut disposer d'un logiciel de gestion interne (ERP) pour son entreprise uniquement disponible depuis son réseau intranet. Celui-ci sera également dynimique et construit sous PHP/MySQL. 
+
+Le site B2B et l'intranet devront partager la même base de données. 
 
 # 2. Identification des besoins techniques
 Pour répondre aux besoins identifiés plus haut, il faudra mettre en place les éléments techniques suivants : 
 
-- Un serveur DNS avec le rôle de résolveur.  Un système de cache est souhaitable pour économiser la bande passante. 
-- Un nom de domaine public
-- Un nom de zone interne
-- Un serveur DNS responsable de la zone interne 
-- Un serveur DNS responsable de la zone publique     
-    - Note importante : la zone publique doit être accessible de l'extérieur (Internet) mais également depuis l'intérieur (employés).  La résolution des noms des services publics pourrait différer dans chacun de ces deux cas.   
+Concernant le site vitrine 
+  - Un serveur web pour l'hébergement avec les languages HTTP/CCS/JS supportés
+  - Un certificat SSL pour la sécurisation
+  - Un nom de domaine disponible à l'url suivante : www.woodytoys.be
 
-Il faut donc : 
+Concernant le site de vente B2B
+  - Un serveur web pour l'hébergement avec le language PHP supporté
+  - Un certificat SSL pour la sécurisation
+  - Un sous-domaine disponible à l'url suivante : b2b.woodytoys.be
+  - Une base de donnée MySQL avec de l'espace de stockage en suffisance (non-spécifié)
 
-1. Choisir un nom de zone
-2. Choisir un agencement physique des trois rôles dans le schéma réseau global de l'entreprise (architecture).  
-    - Combien de "serveurs" ?  Un seul pour les trois rôles?  Trois, un pour chaque rôle?  Ou une solution intermédiaire?  
-    - Quelles sont les possibilités de redondance pour garantir la robustesse du service?  
-3. Sélectionner un ou des logiciels pouvant assurer le rôle de serveur récursif et/ou autoritaire
-    - Un seul logiciel pour tous les rôles, ou bien différents logiciels, chacun adapté spécifiquement au rôle considéré? 
+Concernant l'ERP
+  - Un serveur web pour l'hébergement avec le language PHP supporté
+  - Une base de donnée MySQL avec de l'espace de stockage en suffisance (non-spécifié)
+
 
 # 3. Choix d'architecture
 ## 3.1.  Alternatives possibles
