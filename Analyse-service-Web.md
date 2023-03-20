@@ -25,6 +25,7 @@ Concernant le site de vente B2B
 Concernant l'ERP
   - Un serveur web pour l'hébergement avec le language PHP supporté
   - Une base de donnée MySQL avec de l'espace de stockage en suffisance (non-spécifié)
+  - Un système d'authentification pour la gestion d'utilisateurs
 
 
 # 3. Choix d'architecture
