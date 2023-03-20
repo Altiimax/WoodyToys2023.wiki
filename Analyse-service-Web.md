@@ -1,5 +1,10 @@
 # 1. Identification des fonctionnalités depuis le CdC 
 
+L'entreprise WoodyToys souhaite mettre en place un site web disponible publiquement visant à présenter leur différents produits. Ce site web devant être disponible à l'adresse [www.woodytoys.be](www.woodytoys.be), et sera dans un premier temps un simple prototype de site web statique développé en HTML/CSS/JS.
+  
+Le client désire également mettre en place un site de vente en ligne destiné à son réseau B2B. Ce site web devra quant à lui être dispoible à l'adresse [b2b.woodtoys.be](b2b.woodtoys.be). Celui-ci sera un site dynamique développé en PHP/MySQL.  
+
+Enfin, Woodytoys veut disposer d'un site de gestion interne (ERP) pour son entreprise. 
 
 # 2. Identification des besoins techniques
 Pour répondre aux besoins identifiés plus haut, il faudra mettre en place les éléments techniques suivants : 
