@@ -14,12 +14,12 @@ Pour répondre aux besoins identifiés plus haut, il faudra mettre en place les 
 Concernant le site vitrine 
   - Un serveur web pour l'hébergement avec les languages HTTP/CCS/JS supportés
   - Un certificat SSL pour la sécurisation
-  - Un nom de domaine disponible à l'url suivante : www.woodytoys.be
+  - Un nom de domaine disponible à l'url suivante : [www.woodytoys.be](www.woodytoys.be)
 
 Concernant le site de vente B2B
   - Un serveur web pour l'hébergement avec le language PHP supporté
   - Un certificat SSL pour la sécurisation
-  - Un sous-domaine disponible à l'url suivante : b2b.woodytoys.be
+  - Un sous-domaine disponible à l'url suivante : [b2b.woodtoys.be](b2b.woodtoys.be)
   - Une base de donnée MySQL avec de l'espace de stockage en suffisance (non-spécifié)
 
 Concernant l'ERP
