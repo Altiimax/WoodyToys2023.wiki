@@ -78,5 +78,4 @@ Lors de la configuration des services conformément à la solution choisie, les 
 
 
 # Bibliographie
-https://wikimemoires.net/2019/12/le-systeme-client-serveur-et-types-darchitectures-reseaux/
 [1] [Conception et réalisation d’un système d’information de gestion des clients d’un laboratoire provincial de la sante publique](https://wikimemoires.net/tag/conception-et-realisation-dun-systeme-dinformation-de-gestion-des-clients-dun-laboratoire-provincial-de-la-sante-publique/)](https://wikimemoires.net/2019/12/le-systeme-client-serveur-et-types-darchitectures-reseaux/), 21 dec. 2019
