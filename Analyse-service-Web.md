@@ -78,5 +78,4 @@ Lors de la configuration des services conformément à la solution choisie, les 
 
 
 # Bibliographie
-Notez le format de cette bibliographie :  
-Chaque source comprend le nom du ou des auteurs (via éventuellement la mention et al. s'ils sont nombreux), l'affiliation, le titre du document, la date de rédaction et la date de consultation.  Chaque source est numérotée, et ce numéro est référencé dans le texte aux endroits dont le texte utilise des informations venant de cette source. 
+https://wikimemoires.net/2019/12/le-systeme-client-serveur-et-types-darchitectures-reseaux/
