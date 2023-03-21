@@ -35,7 +35,8 @@ Les 3 sites et la base de données sont hébegés sur un seul et même serveur. 
 **Archtitecture client/serveur**  
 Les sites sont hébergés sur un serveur et la base de données sur un autre. Les serveurs communiquent entre eux afin de récupérer les données nécessaires. Approche qui est donc plus évolutive et offrant une meilleure résilience en cas de panne.
 
-  - Architecture à haute disponibilité
+**Architecture à haute disponibilité**  
+Chaque (site web statique, site B2B, ERP) est hébergé sur un serveur dédié et redondant, ainsi que la base de données. Cette approche offre une haute disponibilité et une tolérance de panne, mais peut être plus coûteuse en raison de la nécessité de serveurs supplémentaires et de la complexité de la configuration.
 
 ## 3.2. Justification du choix posé
 
