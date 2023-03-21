@@ -17,14 +17,25 @@ Concernant le site vitrine
   - Un nom de domaine disponible à l'url suivante : [www.woodytoys.be](www.woodytoys.be)
 
 Concernant le site de vente B2B et l'ERP
+  - Un serveur web pour l'hébergement avec les languages PHP/MySQL supportés
+  - Un certificat SSL/TLS pour la sécurisation
   - Un sous-domaine disponible à l'url suivante : [b2b.woodtoys.be](b2b.woodtoys.be)
+  - Un sous-domaine disponible à l'url suivante : [erp.woodtoys.be](erp.woodtoys.be)
   - Un serveur MySQL avec de l'espace de stockage en suffisance (non-spécifié). Peut-être héberger sur le serveur web ou un serveur distinct
   - Utiliser PHP comme langage de programmation
 
 
 # 3. Choix d'architecture
 ## 3.1.  Alternatives possibles
-Pour le web : Positionnement et communication serveurs web / DB, utilisation éventuelle de proxy, ...
+Il existe plusieurs solutions concernant l'architecture réseau :  
+
+**Architecture centralisée**  
+Les 3 sites et la base de données sont hébegés sur un seul et même serveur. Simple à mettre en place, mais peut causer des problèmes de performances et de disponibilité en cas de fortes demandes.  
+
+**Archtitecture client/serveur**  
+Les sites sont hébergés sur un serveur et la base de données sur un autre. Les serveurs communiquent entre eux afin de récupérer les données nécessaires. Approche qui est donc plus évolutive et offrant une meilleure résilience en cas de panne.
+
+  - Architecture à haute disponibilité
 
 ## 3.2. Justification du choix posé
 
