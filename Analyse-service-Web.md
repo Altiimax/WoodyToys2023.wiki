@@ -19,8 +19,8 @@ Concernant le site vitrine
 Concernant le site de vente B2B et l'ERP
   - Un serveur web pour l'hébergement avec les languages PHP/MySQL supportés
   - Un certificat SSL/TLS pour la sécurisation
-  - Un sous-domaine disponible à l'url suivante : [b2b.woodtoys.be](b2b.woodtoys.be)
-  - Un sous-domaine disponible à l'url suivante : [erp.woodtoys.be](erp.woodtoys.be)
+  - Un sous-domaine disponible à l'url suivante : [b2b.woodytoys.be](b2b.woodytoys.be)
+  - Un sous-domaine disponible à l'url suivante : [erp.woodytoys.be](erp.woodytoys.be)
   - Un serveur MySQL avec de l'espace de stockage en suffisance (non-spécifié). Peut-être héberger sur le serveur web ou un serveur distinct
   - Utiliser PHP comme langage de programmation
 
