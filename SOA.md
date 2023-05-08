@@ -1,0 +1,179 @@
+## Serveur d'autorité (SOA)
+### Lancement du service dans le docker compose
+Notre service SOA se base sur cette configuration:
+```
+services:
+  soa:
+    build: 
+      context: ./Intranet/soa
+      dockerfile: Dockerfile
+    networks:
+      intranet:
+        ipv4_address: 192.168.1.2
+    container_name: soa
+```
+### Dockerfile
+```
+# Image de base
+FROM ubuntu:latest
+
+# Installation des paquets nécessaires
+RUN apt-get update && apt-get install -y bind9
+
+#Création du répertoire pour les logs
+RUN mkdir /var/log/named
+
+# Copie les fichiers de configuration
+COPY named.conf /etc/bind/named.conf
+COPY woodytoys.lab.zone /etc/bind/woodytoys.lab.zone
+COPY woodytoys.reverse.zone /etc/bind/woodytoys.reverse.zone
+
+# Ouverture des ports
+EXPOSE 53/tcp
+EXPOSE 53/udp
+
+# Lancement de bind9
+CMD ["named" ,"-g"]
+```
+### Fichiers de configuration
+#### named.conf
+<details>
+<summary>Cliquez pour afficher</summary>
+
+```
+options {
+    directory "/var/cache/bind";
+    allow-query { 
+        192.168.1.0/24;
+        127.0.0.1;
+    };
+    allow-recursion { none; };
+    recursion no;
+
+    // Configure the IPs to listen on here.
+    listen-on port 53 {any;};
+    listen-on-v6 { none; };
+
+    pid-file "/var/run/named/named.pid";
+    allow-transfer { none; };
+};
+
+zone "." IN {
+    type hint;
+    file "/usr/share/dns/root.hints";
+};
+
+zone "localhost" IN {
+    type master;
+    file "db.local";
+    allow-update { none; };
+    notify no;
+};
+
+zone "127.in-addr.arpa" IN {
+    type master;
+    file "db.127";
+    allow-update { none; };
+    notify no;
+};
+
+zone "woodytoys.lab" IN {
+    type master;
+    file "/etc/bind/woodytoys.lab.zone";
+    allow-update { none; };
+    notify no;
+};
+
+zone "1.168.192.in-addr.arpa" IN {
+    type master;
+    file "/etc/bind/woodytoys.reverse.zone";
+    allow-update { none; };
+    notify no;
+};
+
+logging {
+    channel "misc" {
+        file "/var/log/named/misc.log" versions 4 size 4m;
+        print-time YES;
+        print-severity YES;
+        print-category YES;
+    };
+    channel "query" {
+        file "/var/log/named/query.log" versions 4 size 4m;
+        print-time YES;
+        print-severity NO;
+        print-category NO;
+    };
+    category default {
+        "misc";
+    };
+    category queries {
+        "query";
+    };
+};
+```
+Le fichier named.conf permet de configurer les réseaux qui auront accès à nos zones ainsi que le choix de la récursion, le port d'écoute...  
+Dans notre cas, le réseau interne est "192.168.1.0/24" et nous souhaitons que seules les machines présentes puissent y accéder.
+Deux zones ont été ajoutées afin de faire autorité dessus: 
+- "woodytoys.lab" qui permet de traduire les noms de domaine en adresse ip
+- "1.168.192.in-addr.arpa" qui fait une traduction inversée, elle obtient le nom grâce à l'ip qu'on lui fournit  
+Il y a également un champ "logging" qui va pouvoir afficher les logs dans un dossier selon le type de requête.
+</details>
+
+#### woodytoys.lab.zone
+<details>
+<summary>Cliquez pour afficher</summary>
+
+```
+$TTL 86400
+$ORIGIN woodytoys.lab.
+@           IN      SOA     ns.woodytoys.lab.     hostmaster.woodytoys.lab. (
+                            1          ; serial
+                            21600      ; refresh after 6 hours
+                            3600       ; retry after 1 hour
+                            604800     ; expire after 1 week
+                            86400 )    ; minimum TTL of 1 day
+
+; Name server for the domain
+            IN      NS      ns.woodytoys.lab.
+; Mail record
+            IN      MX      10      mail.woodytoys.lab.
+; Resource records
+ns          IN      A       192.168.1.2
+resolver    IN      A       192.168.1.3
+mail        IN      A       192.168.1.4
+erp         IN      A       192.168.1.5
+www         IN      A       192.168.1.6
+```
+Le fichier de zone indiquant les adresses ip des différents services ainsi que le nom associé. Le champ "$ORIGIN" indique le Fully Qualified Domain Name du serveur.
+</details>
+
+#### woodytoys.reverse.zone
+<details>
+<summary>Cliquez pour afficher</summary>
+
+```
+$TTL 86400
+$ORIGIN 1.168.192.in-addr.arpa.
+@           IN      SOA     ns.woodytoys.lab.     hostmaster.woodytoys.lab. (
+                            1          ; serial
+                            21600      ; refresh after 6 hours
+                            3600       ; retry after 1 hour
+                            604800     ; expire after 1 week
+                            86400 )    ; minimum TTL of 1 day
+
+; Name server for the domain
+            IN      NS      ns.woodytoys.lab.
+
+;Resource records
+2           IN      PTR     ns.woodytoys.lab.
+3           IN      PTR     resolver.woodytoys.lab.
+4           IN      PTR     mail.woodytoys.lab.
+5           IN      PTR     erp.woodytoys.lab.
+6           IN      PTR     www.woodytoys.lab.
+```
+
+Le reverse zone file demande un en-tête "$ORIGIN" avec l'adresse ip inversée (l'ordre des octets).  
+Chaque ressource contient le numéro qui correspond à son adresse.  
+Exemple: le resource record 2 correspond à 192.168.1.2 et pointe vers ns.woodytoys.lab.
+</details>
