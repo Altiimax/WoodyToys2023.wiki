@@ -1,5 +1,5 @@
-# Le fichier de configuration
-- [Docker compose]()
+# Docker compose
+- [Fichier]()
 # Schémas
 - [Schémas réseaux](https://github.com/Altiimax/WoodyToys2023/wiki/Sch%C3%A9mas)
 # Analyses
