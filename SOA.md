@@ -177,3 +177,18 @@ Le reverse zone file demande un en-tête "$ORIGIN" avec l'adresse ip inversée (
 Chaque ressource contient le numéro qui correspond à son adresse.  
 Exemple: le resource record 2 correspond à 192.168.1.2 et pointe vers ns.woodytoys.lab.
 </details>
+
+## Maintenance du service
+
+Afin d'ajouter de futurs services, il faudra créer un resource record pour chaque service supplémentaire, dans le fichier de zone ET dans le fichier de reverse zone.   
+Pour ajouter un resource record dans une zone, il faut préciser le type:
+- A pour IPv4
+- AAAA pour IPv6
+- MX pour du courriel  
+
+Exemple:  
+```<nom>    IN     A    <ip_du_service>```
+
+Pour la reverse zone, c'est plus facile, il faut juste préciser le dernier octet de l'adresse ip et le nom qui lui correspond.  
+Exemple:  
+```9    IN    PTR    exemple.woodytoys.lab.```
