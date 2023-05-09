@@ -13,9 +13,9 @@
 
 # 3. Pour chaque menace, quels sont les risques associés ?
 * Les risques principaux des menaces sur le DNS sont les suivants : 
-** Perte de disponibilité des ressources en ligne (dans le cas d'une attaque DOs par exemple).
-** Corruption des données (lors d'une attaque de type cache falsifié, les données présentes dans le DNS peuvent être facilement corrompues).
-** Risques liés à la confidentialité des données (principalement dans le cas d'une attaque de redirection DNS, les enregistrements DNS étant altérés, la confidentialité de ces enregistrements est mise en danger).
+- Perte de disponibilité des ressources en ligne (dans le cas d'une attaque DOs par exemple).
+- Corruption des données (lors d'une attaque de type cache falsifié, les données présentes dans le DNS peuvent être facilement corrompues).
+- Risques liés à la confidentialité des données (principalement dans le cas d'une attaque de redirection DNS, les enregistrements DNS étant altérés, la confidentialité de ces enregistrements est mise en danger).
 
 # 4. Classement des menaces en fonction du risques
 * 
