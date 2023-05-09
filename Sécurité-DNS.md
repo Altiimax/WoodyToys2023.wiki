@@ -23,8 +23,13 @@ On peut aisément distinguer 2 niveau de risques au niveau des attaques DNS :
 * Les menaces de niveau moyen (considérées comme telles car elles impactent la confidentialité et/ou l'intégrité des données). Sont considérées comme menaces de niveau moyen : les attaques de redirection et de réflexion DNS.
 
 # 5. Identifications des contre-mesures
-* 
+* DNSSEC (Domain Name System Security Extensions) : DNSSEC est une extension de sécurité pour le système de noms de domaine (DNS) qui permet de garantir l'authenticité et l'intégrité des réponses DNS en utilisant des signatures numériques. Cela permet d'empêcher les attaques de type "man-in-the-middle" et garantit que les réponses DNS sont authentiques.
+* Protection contre les attaques de déni de service (DoS) : Les attaques de déni de service (DoS) peuvent rendre les ressources en ligne indisponibles en surchargeant le système DNS avec un trafic excessif. Pour se protéger contre ces attaques, des mesures telles que la limitation des connexions par adresse IP ou la mise en place de systèmes de détection et de prévention des intrusions peuvent être utilisées.
+* Listes blanches et listes noires : Les listes blanches et les listes noires sont des listes de noms de domaine approuvés ou bloqués. Les listes blanches peuvent être utilisées pour limiter l'accès aux ressources en ligne à des utilisateurs spécifiques, tandis que les listes noires peuvent être utilisées pour bloquer l'accès à des sites malveillants connus.
 # 6. Mise en place des contre-mesures
+* DNSSEC : 
+1. La première partie de l'implémentation du DNSSEC consiste à générer une paire de clés : 
+``` dnssec-keygen -a RSASHA256 -b 2048 -n ZONE l2-2.ephec-ti.be ``` 
 
 # 7. Documentations des risques résiduels
 
