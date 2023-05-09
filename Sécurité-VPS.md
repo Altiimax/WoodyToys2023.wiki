@@ -77,3 +77,26 @@ Les risques résiduels dans le cadre de ce projet sont principalement des limita
 
 # Bibliographie
 
+CrowdStrike. (s. d.). Cloud Security Risks, Threats, and Challenges. https://www.crowdstrike.fr/cybersecurity-101/cloud-security/cloud-security-risks-threats-challenges/
+
+Ubuntu Community Help Wiki. (s. d.). UFW - Community Help Wiki. https://help.ubuntu.com/community/UFW
+
+Fail2Ban Community Wiki. (s. d.). Fail2ban - Community Help Wiki. https://www.fail2ban.org/wiki/index.php/Fail2Ban
+
+DigitalOcean. (s. d.). 5 Common Server Setups For Your Web Application | DigitalOcean. https://www.digitalocean.com/community/tutorials/5-common-server-setups-for-your-web-application
+
+Amazon Web Services. (s. d.). AWS Identity and Access Management (IAM) Best Practices. https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege
+
+Cloudflare. (s. d.). What is a DDoS Attack? | Cloudflare. https://www.cloudflare.com/fr-fr/learning/ddos/what-is-a-ddos-attack/
+
+OWASP. (s. d.). A10: Insufficient Logging & Monitoring | OWASP. https://owasp.org/www-project-top-ten/2017/A10_2017-Insufficient_Logging%2526Monitoring
+
+Amazon Web Services. (s. d.). Disaster Recovery on AWS. https://aws.amazon.com/fr/disaster-recovery/
+
+OWASP. (s. d.). Brute Force Attack | OWASP. https://owasp.org/www-community/attacks/Brute_force_attack
+
+OWASP. (s. d.). OWASP Top Ten Project | OWASP. https://owasp.org/www-project-top-ten/
+
+Microsoft. (s. d.). What is multifactor authentication? https://support.microsoft.com/en-us/topic/what-is-multifactor-authentication-e5e39437-121c-be60-d123-eda06bddf661
+
+DigitalOcean. (s. d.). DDoS Protection at Digital Ocean Datacenter | DigitalOcean. https://www.digitalocean.com/community/questions/ddos-protection-at-digital-ocean-datacenter?answer=27112
