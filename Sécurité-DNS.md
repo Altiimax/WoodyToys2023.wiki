@@ -29,10 +29,16 @@ On peut aisément distinguer 2 niveau de risques au niveau des attaques DNS :
 # 6. Mise en place des contre-mesures
 * DNSSEC : 
 1. La première partie de l'implémentation du DNSSEC consiste à générer une paire de clés : 
-
 ``` dnssec-keygen -a RSASHA256 -b 2048 -n ZONE l2-2.ephec-ti.be ``` 
+2. Il faut ensuite signer la zone DNS avec DNSSEC : 
+```dnssec-signzone -A -N INCREMENT -o l2-2.ephec-ti.be -t ns.l2-2.ephec-ti.be```
+3. Configurer le serveur DNS pour accepter le DNSSEC : Il suffit simplement d'ajouter les enregistrements DNSKEY et DS dans notre zone DNS. DNSKEY contient la clé publique et DS contient une empreinte de la clé publique DNSKEY.
+4. Finalement, tester la configuration du DNSSEC avec la ligne de commande suivante : 
+```dnssec-verify ns.l2-2.ephec-ti.be/signed```
+
 
 # 7. Documentations des risques résiduels
+* Lorsque les contre-mesures seront mises en places, il est important de tenir compte des risques résiduels afin d'assurer la gestion efficace de la sécurité du sytème DNS. Ces risques peuvent être enregistrés dans un registre par exemple pour pouvoir les traiter ultérieurement.
 
 # 8. Maintenance
-plan de suivi, monitoring, stratégies de réaction/mitigation
+* Les principales mesures à prendre pour la maintenance sont la mise à jour continue des différents sytèmes DNS ainsi que du DNSSEC, la surveillance continue du système et de son fonctionnement afin de prévenir ou détecter des attaques quelconques.
