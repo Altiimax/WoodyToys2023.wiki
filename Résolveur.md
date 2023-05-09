@@ -15,6 +15,8 @@ services:
         ipv4_address: 192.168.1.3
     container_name: resolver
 ```
+Le dossier de configuration du service se situe dans le dossier Intranet/resolver.  
+Le service a comme adresse IP statique: 192.168.1.3 et un nom de container (resolver) pour être plus facilement modifiable via les commandes Docker.
 
 ### Dockerfile
 ```
@@ -107,19 +109,21 @@ logging {
     };
 };
 ```
-
+Pour modifier le résolveur, le champ "options" nous est utile afin de préciser les réseaux qui ont accès à la récursion ainsi que le port à l'écoute (53).  
+D'autres options sont envisageables mais nous ne les utilisons pas dans le cadre de notre réseau interne.[(Documentation Bind)](https://bind9.readthedocs.io/en/v9_18_6/chapter3.html#resolver-caching-name-servers)  
+La ligne ``dnssec-validation no`` désactive la validation dnssec (à éviter) mais notre configuration réseau Docker ne nous permet pas de l'activer sans que cela impacte le travail du résolveur: si le dnssec est activé, le résolver ne parvient plus à contacter le SOA et renvoyer les noms de domaine.  
 Tout comme le SOA, nous avons deux zones supplémentaires: "woodytoys.lab" et "1.168.192.in-addr.arpa".  
 Cependant, elles sont en type "forward" ce qui signifie qu'elles vont relayer les demandes vers le serveur d'autorité en précisant l'adresse de celui-ci.
 
 ## Maintenance du service
-Pour garder un résolveur fonctionnel, il faudra ajouter les futures zones à relayer en précisant:
+Pour garder un résolveur fonctionnel, il faudra ajouter dans le fichier "named.conf" les futures zones à relayer en précisant:
 - le nom
 - le type
 - l'ip vers laquelle on souhaite rediriger
 
-Il ne faut pas oublier d'ajouter la reverse zone si celle-ci est configurée sur le SOA.
+Il ne faut pas oublier d'ajouter la reverse zone également si celle-ci est configurée sur le SOA.
 
-Exemple: 
+Exemple d'ajout d'une zone: 
 ```
 zone "<nom_du_domaine>" IN {
     type forward;
