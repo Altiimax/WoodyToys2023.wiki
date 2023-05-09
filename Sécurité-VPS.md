@@ -1,6 +1,8 @@
 # 1. Quels sont les biens à protéger? 
-Il y d'une part les données sensibles de l'entreprise stockées sur le VPS, qui comprend la base de données et les comptes utilisateurs.  
-Et d'une autre part l'accès au VPS où tout le réseau interne et externe de l'entreprise se reposent.
+* Les données sensibles de l'entreprise stockées sur le VPS, qui comprend la base de données, fichiers, les informations liées aux comptes utilisateurs   
+* Les accès aux fichiers de configurations des services et applications tournant sur le VPS.
+* Les accès à distance au VPS (ssh)
+
 
 # 2. Quelles sont leurs vulnérabilités et les menaces qui en découlent?
 
