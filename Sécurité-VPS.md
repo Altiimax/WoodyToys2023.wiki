@@ -54,7 +54,26 @@ Panne de l'infrastructure | Moyenne | Elevé | Elevé | Redondance des systèmes
 
 # 5. Mise en place des contre-mesures
 
+1. Comptes et connexion
+  - [ ] Désactivation de l'authentification par root
+  - [ ] Rendre uniquement accessible le vps par clé ssh
+  - [ ] Donner aux comptes utilisateurs les droits minimum à leur fonction dans l'entreprise
+
+2. Fail2Ban
+  - [ ] Modifier les fichiers de configuration de Fail2ban pour ajouter les règles personnalisées en fonction des services et des protocoles utilisés.
+
+3. UFW
+  - [ ] Configurer les règles de pare-feu pour bloquer ou autoriser le trafic réseau en fonction des ports et protocoles utilisés.
+
+
 # 6. Documentations des risques résiduels
 
+Les risques résiduels dans le cadre de ce projet sont principalement des limitations technologiques, des erreurs humaines ou de nouvelles menaces émergentes. 
+
 # 7. Maintenance
-plan de suivi, monitoring, stratégies de réaction/mitigation
+* Effectuer régulièrement des MAJ sur les services qui implémentés sur le vps
+* Surveiller les journaux d'activités serveur pour identifier des comportements anormaux
+* Mettre en place des sauvegardes régulières pour éviter des pertes de données.
+
+# Bibliographie
+
