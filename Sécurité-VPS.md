@@ -26,9 +26,9 @@
 
 Menace | Probabilité | Impact | Estimation du risque | Contre-mesure
 -- | -- | -- | -- | --
-DDoS | Faible | Elevé | Moyen | Mise en place d'un pare-feu
-Brute force | Faible | Elevé | Moyen | Mise en place d'une politique de mot de passe forte, MFA
 Usurpation d'identité/accès non autorisé | Faible | Elevé | Moyen | Mise en place d'une politique de gestion des accès et authentification forte, surveillance des logs
+DDoS | Moyen | Elevé | Elevé | Mise en place d'un pare-feu
+Brute force | Moyen | Elevé | Elevé | Mise en place d'une politique de mot de passe forte, MFA
 Panne de l'infrastructure | Moyenne | Elevé | Elevé | Redondance des systèmes critiques, surveillance de l'infrastructure
 
 
