@@ -5,11 +5,22 @@
 
 
 # 2. Quelles sont les menaces et risques associés ?
-* Mauvaise configuration des services :  
-Les erreurs de configuration des services peuvent exposer des vulnérabilités et permettre aux attaquants d'accéder aux données sensibles ou de perturber le fonctionnement normal du système. Le risque associé est une violation de la disponibilité, de la confidentialité et de l'intégrité des données.
+* DDoS :  
+  * Menace : une attaque par déni de service (DDoS) peut entraîner une saturation des ressources du VPS et rendre les services indisponibles pour les utilisateurs légitimes.
+  * Risques : Les risques associés à une attaque DDoS peuvent inclus la parte d'accès au réseau de l'entreprise
 
-* Vulnérabilités des applications web :  
-Les vulnérabilités des applications web, telles que les injections SQL, les failles de cross-site scripting (XSS) et les failles de sécurité de l'authentification, peuvent permettre à un attaquant d'accéder aux données sensibles ou de prendre le contrôle du système. Le risque associé est une violation de la confidentialité, de l'intégrité et de la disponibilité des données.
+* Brute force :  
+  * Menace : Les attaques par brute force consistent à trouver un mot de passe ou une clé en testant successivement toutes les combinaisons possibles. Cette méthode est considéré comme la plus simple.
+  * Risques : Cette attauqe peut inclure la compromission de comptes utilisateur et donc la fuite de données
+
+* Usurpation d'identité/Accès non autorisé :  
+  * Menace : Les attaquants peuvent tenter de s'approprier des identités d'utilisateurs légitimes en utilisant des techniques telles que le phishing, l'hameçonnage, le détournement de session, ou la vulnérabilité des systèmes d'authentification. 
+  * Risques : Le risque associé est l'accès non autorisé aux ressources et la compromission des données confidentielles.
+
+* Panne de l'infrastructure :  
+  * Menace : les pannes d'infrastructure peuvent être causées par des erreurs humaines, des défaillances de matériel ou des catastrophes naturelles. Ces pannes peuvent entraîner une interruption de service et une perte de données.
+  * Risques : Interrution des services internes et externe liés au réseau de l'entreprise.
+
 
 # 3. Classement des menaces en fonction du risques
 
