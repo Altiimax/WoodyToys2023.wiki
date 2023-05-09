@@ -33,6 +33,24 @@ Panne de l'infrastructure | Moyenne | Elevé | Elevé | Redondance des systèmes
 
 
 # 4. Identifications des contre-mesures
+* DDoS :
+  * Utilisation d'un pare-feu pour bloquer les adresses IP malveillantes.
+  * Utilisation d'un système de détection et de prévention d'intrusion (IDS/IPS) pour détecter et bloquer les attaques DDoS.
+
+* Brute force :
+  * Utilisation de mots de passe forts et de complexité élevée.
+  * Utilisation d'un système de blocage de compte après un nombre de tentatives de connexion échouées.
+  * Utilisation d'un système d'authentification à deux facteurs.
+
+* Usurpation d'identité/accès non autorisé :
+  * Utilisation d'un système d'authentification à deux facteurs.
+  * Gestion des accès et des privilèges : octroyer des privilèges uniquement à des personnes ayant besoin d'y accéder.
+  * Utilisation de certificats SSL/TLS pour sécuriser les communications.
+
+* Panne de l'infrastructure :
+  * Utilisation d'un système de redondance et de sauvegarde des données.
+  * Utilisation d'un système de clustering pour répartir la charge entre plusieurs serveurs.
+  * Utilisation de monitoring pour détecter les pannes rapidement.
 
 # 5. Mise en place des contre-mesures
 
