@@ -5,7 +5,20 @@
 
 
 # 2. Quelles sont les menaces et risques associés ?
-[1]
+Références [1]
+* Menaces sur la confidentialité :  
+  * Divulgation des informations confidentielles pendant le parcours du message
+  * Espionnage des communications
+  * Vol des informations confidentielles
+
+* Menaces sur l'intégrité :  
+  * Modification ou altération des messages lors de la transmission ou du stockage
+  * Usurpation d'identité (spoofing) à l'envoi ou durant le transit
+  * Intrusion dans les fichiers de configuration des serveurs
+
+* Menaces sur la disponibilité :
+  * Compromission des serveurs, qui peuvent être utilisés comme Open Relay pour envoyer du spam et se faire blacklister.
+  * Attaques par déni de services (DoS) ciblant l'agent MTA, accessible publiquement. Ces attaques peuvent provoquer une surcharge du serveur et le rendre indisponible.
 
 
 
