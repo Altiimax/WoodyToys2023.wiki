@@ -1,19 +1,24 @@
 # 1. Quels sont les biens à protéger? 
-* Les données sensibles de l'entreprise stockées sur le VPS, qui comprend la base de données, fichiers, les informations liées aux comptes utilisateurs   
-* Les accès aux fichiers de configurations des services et applications tournant sur le VPS.
-* Les accès à distance au VPS (ssh)
+* Les informations stockées dans le système DNS   
+* Les serveurs de noms
+* Les utilisateurs accédant aux ressources en ligne.
 
 
 # 2. Quelles sont leurs vulnérabilités et les menaces qui en découlent?
-* Vulnérabilités liées à l'administration système : un accès non sécurisé au VPS et aux données sensibles peut entraîner des fuites d'informations, des interruptions de service, des pertes de données, etc.
+* Attaques de déni de service (DOS) : Visant à rendre le service indisponible en submergeant le système de trafic ou de données.
 
-* Vulnérabilités liées aux services implémentés : des failles dans les services (web, mail, db) peuvent permettre à des attaquants d'accéder à des données sensibles, d'injecter des codes malveillants, de provoquer des dénis de service, etc.
+* Attaques de redirection DNS : visant à rediriger le trafic d'un utilisateur vers un site web malveillant en altérant les enregistrements DNS.
 
-* Vulnérabilités liées au réseau : un réseau mal configuré peut permettre à des attaquants d'intercepter des données, d'effectuer des attaques de type Man-In-The-Middle (MITM), d'usurper des identités, etc.
+* Attaques de cache falsifié : visant à coorompre le cache du serveur DNS en y introduisant de fausses informations.
 
 # 3. Pour chaque menace, quels sont les risques associés ?
+* Les risques principaux des menaces sur le DNS sont les suivants : 
+** Perte de disponibilité des ressources en ligne (dans le cas d'une attaque DOs par exemple).
+** Corruption des données (lors d'une attaque de type cache falsifié, les données présentes dans le DNS peuvent être facilement corrompues).
+** Risques liés à la confidentialité des données (principalement dans le cas d'une attaque de redirection DNS, les enregistrements DNS étant altérés, la confidentialité de ces enregistrements est mise en danger).
 
 # 4. Classement des menaces en fonction du risques
+* 
 
 # 5. Identifications des contre-mesures
 
