@@ -31,7 +31,7 @@ Un réseau (ou sous-réseau) est écrit ainsi (dans la partie `networks`):
     driver: default
     config:
       - subnet: <ip_reseau_et_son_masque> (ex: 192.168.0.0/24)
-        gateway: <ip_statique> (optionnel car docker prend la première adresse disponible par défaut mais permet d'être sûr de sa configuration)
+        gateway: <ip_statique> (optionnel car docker prend la première adresse disponible par défaut)
 ```
 Docker n'autorisera pas la création d'un sous-réseau ayant la même plage d'adresse que le réseau bridge (celui de Docker par défaut). 
 # Docker compose
