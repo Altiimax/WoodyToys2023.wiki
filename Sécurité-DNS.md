@@ -29,6 +29,7 @@ On peut aisément distinguer 2 niveau de risques au niveau des attaques DNS :
 # 6. Mise en place des contre-mesures
 * DNSSEC : 
 1. La première partie de l'implémentation du DNSSEC consiste à générer une paire de clés : 
+
 ``` dnssec-keygen -a RSASHA256 -b 2048 -n ZONE l2-2.ephec-ti.be ``` 
 
 # 7. Documentations des risques résiduels
