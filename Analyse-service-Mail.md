@@ -82,4 +82,4 @@ Sécurité:
 [6] qmail, [qmail](https://fr.wikipedia.org/w/index.php?title=Qmail&oldid=201568857), 20 février 2023, consulté le 8 mars 2023  
 [7] Fetchmail, [Fetchmail](https://www.fetchmail.info/), 26 février 2023, consulté le 8 mars 2023  
 [8] Ubuntu-fr, [Postfix: agent de transfert de courriel (SMTP)](https://doc.ubuntu-fr.org/postfix), dernière modification le 11 septembre 2022, consulté le 9 mars 2023  
-[9] Sefran, [Installer un serveur de courriel avec postfix, procmail et fetchmail](https://doc.ubuntu-fr.org/serveur_mail_avec_postfix_et_fetchmail), dernière modification le 2 mars 2023, consulté le 9 mars 2023
+[9] Sefran, [Installer un serveur de courriel avec postfix, procmail et fetchmail](https://doc.ubuntu-fr.org/serveur_mail_avec_postfix_et_fetchmail), dernière modification le 2 mars 2023, consulté le 9 mars 2023 
