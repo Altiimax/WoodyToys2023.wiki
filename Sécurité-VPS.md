@@ -7,25 +7,25 @@
 # 2. Quelles sont les menaces et risques associés ?
 * DDoS :  
   * Menace : une attaque par déni de service (DDoS) peut entraîner une saturation des ressources du VPS et rendre les services indisponibles pour les utilisateurs légitimes.
-  * Risques : Les risques associés à une attaque DDoS peuvent inclus la parte d'accès au réseau de l'entreprise
+  * Risques : Les risques associés à une attaque DDoS peuvent inclure la parte d'accès au réseau de l'entreprise
 
 * Brute force :  
   * Menace : Les attaques par brute force consistent à trouver un mot de passe ou une clé en testant successivement toutes les combinaisons possibles. Cette méthode est considéré comme la plus simple.
-  * Risques : Cette attauqe peut inclure la compromission de comptes utilisateur et donc la fuite de données
+  * Risques : Cette attaque peut inclure la compromission de comptes utilisateur et donc la fuite de données
 
 * Usurpation d'identité/Accès non autorisé :  
   * Menace : Les attaquants peuvent tenter de s'approprier des identités d'utilisateurs légitimes en utilisant des techniques telles que le phishing, l'hameçonnage, le détournement de session, ou la vulnérabilité des systèmes d'authentification. 
   * Risques : Le risque associé est l'accès non autorisé aux ressources et la compromission des données confidentielles.
 
 * Panne de l'infrastructure :  
-  * Menace : les pannes d'infrastructure peuvent être causées par des erreurs humaines, des défaillances de matériel ou des catastrophes naturelles. Ces pannes peuvent entraîner une interruption de service et une perte de données.
+  * Menace : les pannes d'infrastructure peuvent être causées par des erreurs humaines, des défaillances de matériel ou des catastrophes naturelles. Ces pannes peuvent entraîner une interruption des services et une perte de données.
   * Risques : Interrution des services internes et externe liés au réseau de l'entreprise.
 
 
 # 3. Classement des menaces en fonction du risques  
 
-Menace | Probabilité | Impact | Estimation du risque | Contre-mesure
--- | -- | -- | -- | --
+Menace | Probabilité | Impact | Estimation du risque | Contre-mesure | A Implémenter
+-- | -- | -- | -- | -- | -- |
 Usurpation d'identité/accès non autorisé | Faible | Elevé | Moyen | Mise en place d'une politique de gestion des accès et authentification forte, surveillance des logs
 DDoS | Moyen | Elevé | Elevé | Mise en place d'un pare-feu
 Brute force | Moyen | Elevé | Elevé | Mise en place d'une politique de mot de passe forte, MFA
@@ -71,7 +71,7 @@ Panne de l'infrastructure | Moyenne | Elevé | Elevé | Redondance des systèmes
 Les risques résiduels dans le cadre de ce projet sont principalement des limitations technologiques, des erreurs humaines ou de nouvelles menaces émergentes. 
 
 # 7. Maintenance
-* Effectuer régulièrement des MAJ sur les services qui implémentés sur le vps
+* Effectuer régulièrement des MAJ sur les services qui sont implémentés sur le vps
 * Surveiller les journaux d'activités serveur pour identifier des comportements anormaux
 * Mettre en place des sauvegardes régulières pour éviter des pertes de données.
 
