@@ -24,12 +24,12 @@
 
 # 3. Classement des menaces en fonction du risques  
 
-Menace | Probabilité | Impact | Estimation du risque | Contre-mesure | A Implémenter
--- | -- | -- | -- | -- | -- |
-Usurpation d'identité/accès non autorisé | Faible | Elevé | Moyen | Mise en place d'une politique de gestion des accès et authentification forte, surveillance des logs
-DDoS | Moyen | Elevé | Elevé | Mise en place d'un pare-feu
-Brute force | Moyen | Elevé | Elevé | Mise en place d'une politique de mot de passe forte, MFA
-Panne de l'infrastructure | Moyenne | Elevé | Elevé | Redondance des systèmes critiques, surveillance de l'infrastructure
+Menace | Probabilité | Impact | Estimation du risque | Contre-mesure 
+-- | -- | -- | -- | -- | 
+Usurpation d'identité/accès non autorisé | Faible | Elevé | Moyen | Mise en place d'une politique de gestion des accès et authentification forte, surveillance des logs 
+DDoS | Moyen | Elevé | Elevé | Mise en place d'un pare-feu 
+Brute force | Moyen | Elevé | Elevé | Mise en place d'une politique de mot de passe forte, MFA, Blacklister les ip non autorisé 
+Panne de l'infrastructure | Moyenne | Elevé | Elevé | Redondance des systèmes critiques, surveillance de l'infrastructure 
 
 
 # 4. Identifications des contre-mesures
@@ -58,6 +58,7 @@ Panne de l'infrastructure | Moyenne | Elevé | Elevé | Redondance des systèmes
   - [ ] Désactivation de l'authentification par root
   - [ ] Rendre uniquement accessible le vps par clé ssh
   - [ ] Donner aux comptes utilisateurs les droits minimum à leur fonction dans l'entreprise
+  - [ ] Exiger des mot de passes robustes pour une connexion à un poste client
 
 2. Fail2Ban
   - [ ] Modifier les fichiers de configuration de Fail2ban pour ajouter les règles personnalisées en fonction des services et des protocoles utilisés.
@@ -68,7 +69,8 @@ Panne de l'infrastructure | Moyenne | Elevé | Elevé | Redondance des systèmes
 
 # 6. Documentations des risques résiduels
 
-Les risques résiduels dans le cadre de ce projet sont principalement des limitations technologiques, des erreurs humaines ou de nouvelles menaces émergentes. 
+* Vulnérabilité des comptes utilisateurs : Due à une non mise en place d'une politique d'authentification à deux facteurs
+* Manque de redondance dans notre réseau : Pas d'infrastructure redondante mise en place (Docker Swarm)
 
 # 7. Maintenance
 * Effectuer régulièrement des MAJ sur les services qui sont implémentés sur le vps
