@@ -71,6 +71,7 @@ Panne de l'infrastructure | Moyenne | Elevé | Elevé | Redondance des systèmes
 
 * Vulnérabilité des comptes utilisateurs : Due à une non mise en place d'une politique d'authentification à deux facteurs
 * Manque de redondance dans notre réseau : Pas d'infrastructure redondante mise en place (Docker Swarm)
+* Manque de ressources quant à la surveillance du réseau : Pas de services externes concernant la protection contre les DDoS, la gestion des identités et des accès (IAM) ou de la gestion des vulnérabilités.
 
 # 7. Maintenance
 * Effectuer régulièrement des MAJ sur les services qui sont implémentés sur le vps
