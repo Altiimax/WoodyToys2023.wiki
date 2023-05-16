@@ -66,6 +66,14 @@ Panne de l'infrastructure | Moyenne | Elevé | Elevé | Redondance des systèmes
 3. UFW
   - [ ] Configurer les règles de pare-feu pour bloquer ou autoriser le trafic réseau en fonction des ports et protocoles utilisés.
 
+## Validation
+
+ - [ ] Tester si la connexion au vps en root est bien inactive
+ - [ ] Tester si la connexion au vps par mot de passe échoue bien 
+ - [ ] Vérifier si un user possède les droits établis : `ls -ld /home/nom_utilisateur`
+ - [ ] Tester une création de compte user avec un mot de passe faible : cela doit échouer
+ - [ ] Vérifier si la configuration Fail2ban a été modifié avec des règles personnalisées
+ - [ ] Vérifier les ports fermés et ouverts sur le vps : `ufw status`
 
 # 6. Documentations des risques résiduels
 
