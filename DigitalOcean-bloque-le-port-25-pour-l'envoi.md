@@ -18,9 +18,9 @@ Notre container est ouvert sur les ports nécessaires.
 ## Différents telnet:
 ### Le port 25 de gmail pour tester l'accès
 ![image](https://github.com/Altiimax/WoodyToys2023/assets/64019350/85e9561b-26e8-498b-97d6-7752d250707b)
-### Depuis le VPS
+### Accès au port 25 du VPS en localhost 
 ![image](https://github.com/Altiimax/WoodyToys2023/assets/64019350/c5b44a3e-b7ce-457c-8d69-b98d2c7af66a)
-### Depuis l'extérieur
+### Accès au port 25 du VPS depuis l'extérieur
 ![image](https://github.com/Altiimax/WoodyToys2023/assets/64019350/30740bcb-f775-4a9d-896b-587b5325858a)
 
 ### Les ports SSL et TLS
