@@ -1,6 +1,8 @@
 ## Logs Postfix
 Lorsqu'un mail est envoyé vers un domaine externe:
 ![image](https://github.com/Altiimax/WoodyToys2023/assets/64019350/866daf6f-d77b-4776-a66a-1dd619945b3f)  
+![image](https://github.com/Altiimax/WoodyToys2023/assets/64019350/bbd9986a-6c15-455f-a2e6-fd7675583b66)
+
 Le port 25 est inaccessible depuis notre VPS.  
 Par contre la réception de mails externe vers notre domaine fonctionne bien:
 ![image](https://github.com/Altiimax/WoodyToys2023/assets/64019350/943297aa-4f3d-408f-9bc1-c5e988ac420f)
@@ -8,6 +10,10 @@ Par contre la réception de mails externe vers notre domaine fonctionne bien:
 ## Pare-feu
 Le pare-feu est pourtant activé et les ports suivants autorisés:  
 ![image](https://github.com/Altiimax/WoodyToys2023/assets/64019350/e26cc189-706e-479d-a512-815780437ae4)
+
+## Container docker
+![image](https://github.com/Altiimax/WoodyToys2023/assets/64019350/970e5f1b-d2a3-489e-9b34-b1dc03b32a52)
+Notre container est ouvert sur les ports nécessaires.
 
 ## Différents telnet:
 ### Le port 25 de gmail pour tester l'accès
