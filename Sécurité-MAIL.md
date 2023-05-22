@@ -25,7 +25,7 @@ Seuls les mails provenant du domaine interne sont autorisés à quitter le serve
 Les redirections de mail sont interdites.
 
 ### Usurpation d'identité
-Il faut empêcher l'utilisation de notre domaine par des serveurs tiers pour envoyer des mails.
+Il faut empêcher l'utilisation de notre nom de domaine par des serveurs tiers pour envoyer des mails.
 
 # Risques
 - Attaques Brute Force ou DOS: forte probabilité avec risques élevés/très élevés selon le contenu des mails du compte de l'entreprise.
@@ -40,9 +40,8 @@ Il faut empêcher l'utilisation de notre domaine par des serveurs tiers pour env
 | ------ | ----------- | ------ | -------------------- | ------------- |
 | Déni de service | Haute | Élevé | Élevé | fail2ban |
 | Virus | Faible | Élevé | Élevé | anti-virus (Amavis) |
-| Confidentialité | Moyen | Élevé | Élevé | TLS, SASL, S-MIME |
-| Ouverture des ports | Élevé | Moyen | Moyen | Pare-feu VPS |
-| Usurpation d'identité/ intégrité | Moyen | Élevé | Élevé | SPF, DKIM, DMARC |
+| Divulgation des informations confidentielles pendant le transport | Moyen | Élevé | Élevé | TLS, SASL, S-MIME |
+| Mail spoofing | Moyen | Élevé | Élevé | SPF, DKIM, DMARC |
 | Open Relay | Moyen | Moyen | Modéré | Configuration MSA (Postfix) |
 | SPAM | Moyenne | Faible | Faible | anti-spam (Amavis qui intègre SpamAssassin) |
 
@@ -282,3 +281,22 @@ Pour éviter ce problème, un SPF (Sender Policy Framework) doit être ajouté d
 Exemple: `@           IN      TXT     "v=spf1 ip4:165.22.67.79 ~all"`  
 Dans le cas où SPF et DKIM ne suffisent pas à authentifier un mail, le protocole DMARC permet de finir le tri. Il va indiquer les mesures à prendre, s'il faut rejeter, accepter ou mettre en quarantaine un mail.  
 Exemple de DMARC: `_dmarc      IN      TXT     "v=DMARC1;p=quarantine;sp=quarantine;adkim=r;aspf=r;"`
+
+# Surveillance
+Tous les fichiers logs se trouvent dans le dossier /var/log du container.  
+- postfix.log: le plus long car il listera toutes les tentatives de connexion ainsi que les protocoles utilisés, les mots de passe et utilisateurs ainsi que les adresses IP.
+- dovecot.log: affiche toutes les opérations concernant la boite de réception (ouverture, modification, suppression...).
+- fail2ban.log: toutes les informations concernant des changements effectués dans le pare-feu et les adresses bannies.
+
+# Maintenance
+### Certificat certbot
+Le certificat doit être renouvelé tout les 3 mois via cette commande: `sudo certbot renew` afin de maintenir un domaine sécurisé.
+
+### Mise à jour de la base de données antivirus
+Il faut vérifier une fois par semaine si Amavis n'a pas mis à jour sa base de données via la commande `freshclam`.  
+La dernière version sera automatiquement téléchargée et installée.
+
+# Bibliographie
+https://wiki.archlinux.org/title/Amavis  
+https://upcloud.com/resources/tutorials/secure-postfix-using-lets-encrypt
+https://docs.digitalocean.com/support/how-can-i-renew-lets-encrypt-certificates/
