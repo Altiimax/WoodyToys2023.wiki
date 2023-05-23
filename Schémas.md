@@ -1,6 +1,5 @@
 # 1. Schéma réseau
-![Schéma Admin Réseaux II](https://user-images.githubusercontent.com/49154360/234321760-3d3f850f-7de6-4ea3-b519-61c7a5df2f17.png)
-
+![Schéma Réseaux](https://github.com/Altiimax/WoodyToys2023/assets/49154360/9f12bc10-05af-4231-8495-87dc176a66a7)
 
 
 # 2. Schéma Infrastructure
