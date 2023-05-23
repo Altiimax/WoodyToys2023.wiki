@@ -3,3 +3,4 @@
 
 
 # 2. Schéma Prototype
+![prototype](https://github.com/Altiimax/WoodyToys2023/assets/49154360/645b72c5-fe60-43fc-bf1f-665fe9a88622)
