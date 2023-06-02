@@ -2,6 +2,27 @@
 Le résolveur DNS a pour but de répondre aux requêtes des utilisateurs en interrogeant les serveurs d'autorité.  
 Il s'occupe de la récursion et du relai des requêtes vers la zone que le SOA occupe.  
 
+### Arborescence des fichiers
+
+```
+├── Public
+│   ├── soa
+│   │   ├── Dockerfile
+│   │   ├── named.conf
+│   │   ├── woodytoys.forward.zone
+│   │   └── woodytoys.reverse.zone
+├── Intranet
+│   ├── resolver
+│   │   ├── Dockerfile
+│   │   └── named.conf
+│   ├── soa
+│   │   ├── Dockerfile
+│   │   ├── named.conf
+│   │   ├── woodytoys.lab.zone
+│   │   └── woodytoys.reverse.zone
+└── docker-compose.yml
+```
+
 ### Description du service dans docker compose
 
 ```
@@ -88,6 +109,18 @@ zone "1.168.192.in-addr.arpa" IN {
     forward only; 
 };
 
+zone "l2-2.ephec-ti.be" IN {
+    type forward;
+    forwarders { 165.22.67.79; };
+    forward only;
+};
+
+zone "67.22.165.in-addr.arpa" IN {
+    type forward;
+    forwarders { 165.22.67.79; };
+    forward only; 
+};
+
 logging {
     channel "misc" {
         file "/var/log/named/misc.log" versions 4 size 4m;
@@ -112,8 +145,8 @@ logging {
 Pour modifier le résolveur, le champ "options" nous est utile afin de préciser les réseaux qui ont accès à la récursion ainsi que le port à l'écoute (53).  
 D'autres options sont envisageables mais nous ne les utilisons pas dans le cadre de notre réseau interne.[(Documentation Bind)](https://bind9.readthedocs.io/en/v9_18_6/chapter3.html#resolver-caching-name-servers)  
 La ligne ``dnssec-validation no`` désactive la validation dnssec (à éviter) mais notre configuration réseau Docker ne nous permet pas de l'activer sans que cela impacte le travail du résolveur: si le dnssec est activé, le résolver ne parvient plus à contacter le SOA et renvoyer les noms de domaine.  
-Tout comme le SOA, nous avons deux zones supplémentaires: "woodytoys.lab" et "1.168.192.in-addr.arpa".  
-Cependant, elles sont en type "forward" ce qui signifie qu'elles vont relayer les demandes vers le serveur d'autorité en précisant l'adresse de celui-ci.
+Nous avons quatre zones configurées: "woodytoys.lab", "1.168.192.in-addr.arpa", "l2-2.ephec-ti.be" ainsi que "67.22.165.in-addr.arpa".  
+Elles sont en type "forward" ce qui signifie que les demandes concernant ces domaines et adresses IP seront relayées vers le serveur d'autorité correspondant.
 
 ## Maintenance du service
 Pour garder un résolveur fonctionnel, il faudra ajouter dans le fichier "named.conf" les futures zones à relayer en précisant:
