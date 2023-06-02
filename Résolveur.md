@@ -163,3 +163,11 @@ zone "<nom_du_domaine>" IN {
     forwarders { <ip_du_SOA> };
     forward only;
 ```
+
+### Toubleshooting
+
+Si des erreurs venaient à survenir, les premiers réflexes à avoir sont les suivants:
+- vérifier que le port 53 tcp + udp est ouvert sur la machine et sur les containers Docker
+- vérifier les fichiers de zone, la configuration est-elle dans une syntaxe correcte ? Tous les services sont répertoriés avec l'adresse exacte ? le paramètre $ORIGIN est présent ? 
+- vérifier les fichiers named.conf du résolveur et soa, est-ce que les zones sont correctement référencées ?
+Si le problème survient toujours, il reste la possibilité de vérifier les logs dans le dossier /var/log/named du container défaillant. Deux fichiers (misc.log et query.log) permettront de fournir plus de contexte aux erreurs.
