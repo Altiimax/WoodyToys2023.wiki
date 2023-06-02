@@ -1,4 +1,4 @@
-## Serveur d'autorité (SOA)
+## Documentation serveur d'autorité (SOA)
 
 ### Arborescence des fichiers
 ```
@@ -17,11 +17,21 @@
 └── docker-compose.yml
 ```
 ### Lancement du service dans le docker compose
-Notre service SOA se base sur cette configuration:
+**Le service public**:
 ```
-services:
+  external_soa:
+    build:
+      context: ./Public/soa
+      dockerfile: Dockerfile
+    ports:
+      - "165.22.67.79:53:53/udp"
+      - "165.22.67.79:53:53/tcp"
+    container_name: external_soa
+```
+**Le service interne**:
+```
   soa:
-    build: 
+    build:
       context: ./Intranet/soa
       dockerfile: Dockerfile
     networks:
