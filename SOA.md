@@ -53,9 +53,8 @@ EXPOSE 53/udp
 CMD ["named" ,"-g"]
 ```
 ### Fichiers de configuration du service interne
-#### named.conf
 <details>
-<summary>Cliquez pour afficher</summary>
+<summary>named.conf</summary>
 
 ```
 options {
@@ -137,9 +136,8 @@ Deux zones ont été ajoutées afin de faire autorité dessus:
 Il y a également un champ "logging" qui va pouvoir afficher les logs dans un dossier selon le type de requête.
 </details>
 
-#### woodytoys.lab.zone
 <details>
-<summary>Cliquez pour afficher</summary>
+<summary>woodytoys.lab.zone</summary>
 
 ```
 $TTL 86400
@@ -164,9 +162,8 @@ erp         IN      A       192.168.1.5
 Le fichier de zone indiquant les adresses ip des différents services ainsi que le nom associé. Le champ "$ORIGIN" indique le Fully Qualified Domain Name du serveur.
 </details>
 
-#### woodytoys.reverse.zone
 <details>
-<summary>Cliquez pour afficher</summary>
+<summary>woodytoys.reverse.zone</summary>
 
 ```
 $TTL 86400
@@ -194,9 +191,8 @@ Exemple: le resource record 2 correspond à 192.168.1.2 et pointe vers ns.woodyt
 </details>
 
 ### Fichiers de configuration du service public
-#### named.conf
 <details>
-<summary>Cliquez pour afficher</summary>
+<summary>named.conf</summary>
 
 ```
 options {
@@ -276,9 +272,8 @@ Deux zones ont été ajoutées afin de faire autorité dessus:
 Il y a également un champ "logging" qui va pouvoir afficher les logs dans un dossier selon le type de requête.
 </details>
 
-#### woodytoys.forward.zone
 <details>
-<summary>Cliquez pour afficher</summary>
+<summary>woodytoys.forward.zone</summary>
 
 ```
 $TTL 86400
@@ -313,12 +308,11 @@ Le fichier de zone indiquant les adresses ip des différents services ainsi que 
 Trois records TXT sont présents:
 1) Le premier est le SPF (Sender Policy Framework), il permet d'indiquer quelles adresses IP sont autorisées à envoyer des mails avec notre nom de domaine.
 2) Le second est le DKIM (DomainKeys Identified Mail), il s'agit de la clé publique de notre signature pour prouver que le message vient bien de nous.
-</details>
 3) Le dernier, le DMARC (Domain-based Message Authentication, Reporting, and Conformance) va permettre d'agir sur les messages où les protocoles DKIM et SPF ont échoué en appliquant des effets supplémentaires. Dans notre cas, les messages destinés au domaine ou sous-domaine seront mis en quarantaine.
+</details>
 
-#### woodytoys.reverse.zone
 <details>
-<summary>Cliquez pour afficher</summary>
+<summary>woodytoys.reverse.zone</summary>
 
 ```
 $TTL 86400
