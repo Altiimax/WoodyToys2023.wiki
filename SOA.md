@@ -1,4 +1,21 @@
 ## Serveur d'autorité (SOA)
+
+### Arborescence des fichiers
+```
+├── Public
+│   ├── soa
+│   │   ├── Dockerfile
+│   │   ├── named.conf
+│   │   ├── woodytoys.forward.zone
+│   │   └── woodytoys.reverse.zone
+├── Intranet
+│   ├── soa
+│   │   ├── Dockerfile
+│   │   ├── named.conf
+│   │   ├── woodytoys.lab.zone
+│   │   └── woodytoys.reverse.zone
+└── docker-compose.yml
+```
 ### Lancement du service dans le docker compose
 Notre service SOA se base sur cette configuration:
 ```
@@ -192,3 +209,10 @@ Exemple:
 Pour la reverse zone, c'est plus facile, il faut juste préciser le dernier octet de l'adresse ip et le nom qui lui correspond.  
 Exemple:  
 ```9    IN    PTR    exemple.woodytoys.lab.```
+
+### Troubleshooting
+Si des erreurs venaient à survenir, les premiers réflexes à avoir sont les suivants:
+- vérifier que le port 53 tcp + udp est ouvert sur la machine et sur les containers Docker
+- vérifier les fichiers de zone, la configuration est-elle dans une syntaxe correcte ? Tous les services sont répertoriés avec l'adresse exacte ? le paramètre $ORIGIN est présent ? 
+- vérifier les fichiers named.conf du soa, est-ce que les zones sont correctement référencées ?
+Si le problème survient toujours, il reste la possibilité de vérifier les logs dans le dossier /var/log/named du container défaillant. Deux fichiers (misc.log et query.log) permettront de fournir plus de contexte aux erreurs.
