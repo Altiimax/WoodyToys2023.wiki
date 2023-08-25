@@ -13,6 +13,23 @@
 - Ajouter les informations liées au mail dans le DNS (MX record)
 - Vérifier que les messages ne contiennent pas de spam (à l'envoi et la réception) ni de virus
 
+## Choix architecturaux
+### Gestion des utilisateurs
+Pour créer des comptes mails, il nous faut des utilisateurs. Ceux-ci peuvent être créés de diverses méthodes:
+- via un utilisateur Unix: on créé un utilisateur sur le serveur qui disposera d'un répertoire mail
+- via une base de données: les utilisateurs se connectent au serveur qui communique avec la base de données et qui stocke les informations à l'intérieur
+Dans une entreprise professionnelle, le choix de la base de données serait le plus intéressant car il permettrait une gestion centralisée des comptes et une évolutivité plus importante que les utilisateurs Unix qui peuvent prendre de la place seraient trop peu mobiles.
+
+### Gestion des mails
+Il existe plusieurs façons de stocker des mails sur serveur:
+- maildir: chaque message est stocké individuellement dans un dossier
+- mbox: les messages sont stockés dans un fichier unique pour chaque utilisateur
+- base de données: les messages sont stockés dans un volume avec sa propre gestion
+
+Dans le cadre d'un projet professionnel et à déployer physiquement, je pense que la solution d'une base de données ou d'un maildir serait la plus viable pour la décomposition des mails en multiples répertoires, l'accès concurrentiel aux fichiers.  
+Cependant, le format mbox dans le cadre d'un projet conteneurisé servant de prototype de réseautage, conviendrait au déploiement rapide et efficace d'utilisateurs tests pour vérifier la fonctionnalité de nos services.
+
+
 ## Sélection des logiciels
 ### Critères de sélection
 Nous aurons besoin de logiciels permettant de configurer nos Mail Transport Agent (MTA) pour l'envoi et Mail Delivery Agent (MDA) pour la réception.  
@@ -35,17 +52,19 @@ MDA:
 Sécurité:
 - SpamAssassin: plateforme anti-spam numéro 1 en open-source, elle utilise des plugins et scripts pour détecter les spams et les ajouter dans une base de données collaborative. 
 - ClamAV: un logiciel antivirus pour systèmes UNIX, utilisé également avec les serveurs de courriels.
+- Certificat SSL à installer sur notre serveur de messagerie
 
 ### Comparatif des solutions
-|Nom|Rôle|Spécifités|Protocoles|
-|---|---|---|---|
-|Sendmail|MTA|Ancien leader en serveur de messagerie, Sendmail perd en popularité depuis l'arrivée de nouveaux concurrents plus simples et performants mais surtout plus rapides.|SMTP|
-|Postfix|MTA|Il est l'agent de transfert par défaut d'Ubuntu [8]. Basé sur Sendmail, il est pourtant une alternative plus efficace, sécurisée et facile à administrer. Il possède une liste publique anti-spam par défaut mais il est recommandé de déléguer ce service à un processus tiers comme AssassinSpam.|SMTP|
-|Exim|MTA|Basé initialement sur Smail 3, il a évolué pour devenir un des plus influents agents de distribution. Il dispose d'une intégration facilité  pour anti-spam et anti-virus. Il a cependant une architecture monolithique et une configuration qui peut s'avérer compliqué.|SMTP|
-|QMail|MTA|Il possède une architecture modulaire composée de commandes simples. La plupart de ses qualités sont présentes dans les autres choix listés plus haut exceptés les filtres anti-spam et anti-virus.|SMTP|
-|Fetchmail + Procmail|MTA/MDA|Fetchmail est un MTA alors que Procmail est un MDA. Le premier sert à récupérer le courriel tandis que le second se charge de trier grâce à des filtres appelés "recettes" [9]. Procmail est un programme stable mais délaissé depuis 2001 (information trouvée uniquement sur Wikipedia).| SMTP, POP, IMAP, ETRN, ODMR|
-|dovecot|MDA|Il s'agit d'un programme très réputé pour sa sécurité. Il dispose de nombreux outils très intéressants comme : l'auto-optimisation des indexs, l'authentification flexible, une réparation autonome et automatique des erreurs survenant ainsi qu'un fichier log. Il est officiellement présenté comme un complément à Exim et Postfix sur sa page internet.| POP3, IMAP|
-|Courier-IMAP|MDA|Il s'agit d'une autre combinaison célèbre de Postfix/Exim/QMail. Courier peut installer en tant que paquets indépendants le webmail, le filtre anti-spam ainsi que le serveur IMAP sur d'autres serveurs mail.| IMAP, POP3, SMAP, LDAP, SSL |
+| Nom | Rôle | Spécificités | Protocoles |
+| --- | --- | --- | --- |
+| Sendmail | MTA | Perd en popularité face à des concurrents plus rapides. | SMTP |
+| Postfix | MTA | Alternative sécurisée et facile à administrer.[5] | SMTP |
+| Exim | MTA | Intégration facilitée anti-spam et anti-virus, configuration complexe.[6] | SMTP |
+| QMail | MTA | Architecture modulaire, absence de filtres anti-spam et anti-virus.[7] | SMTP |
+| Fetchmail + Procmail | MTA/MDA | Récupération et tri des courriels, Procmail délaissé.[8] | SMTP, POP3, IMAP |
+| Dovecot | MDA | Réputé pour la sécurité, auto-optimisation des indexs, authentification flexible. | POP3, IMAP |
+| Courier-IMAP | MDA | Intègre webmail et filtre anti-spam, serveur IMAP indépendant. | IMAP, POP3, SMAP, LDAP, SSL |
+
 
 ### Choix de la solution
 Nous avons décidé d'utiliser Postfix et Dovecot pour le prototype de réseau à fournir à l'entreprise WoodyToys. Postfix est devenu une référence parmi les agents de transport et permet une configuration rapide et plus simple que chez la concurrence. Les Mail Delivery Agent mentionnent également souvent qu'ils sont compatibles avec Postfix, ce qui en fait un avantage non négligeable.  
@@ -70,8 +89,13 @@ Mail Delivery Agent:
 - Autoriser les ports sur le pare-feu (IMAP:143 - POP3:110)
 
 Sécurité:
-- Avoir un filtre anti-spam fonctionnel (à l'envoi ET à la réception)
-- Pouvoir analyser les emails ainsi que leur dangerosité avec un anti-virus (à l'envoi ET à la réception)
+- Avoir un filtre anti-spam fonctionnel (à l'envoi ET à la réception) avec SpamAssassin
+- Pouvoir analyser les emails ainsi que leur dangerosité avec un anti-virus (à l'envoi ET à la réception) avec ClamAV
+- Authentification: installation d'un certificat SSL à employer avec nos agents de messagerie pour permettre:
+  1. des connexions chiffrées entre le client et le serveur
+  2. une authentification de notre identité
+  3. une intégrité des données 
+  4.  la confidentialité des informations de connexion du client.
 
 ## Bibliographie
 [1] DigitalOcean, [why is SMTP blocked?](https://docs.digitalocean.com/support/why-is-smtp-blocked/?utm_medium=email&utm_source=newsletter&utm_campaign=july-2022&mkt_tok=MTEzLURUTi0yNjYAAAGF4DHKrtkTlEglJve1k_baYjTDlZw8nJUPJf2IY8E4MCn-ne_bUNq_ObruYBgdLEJaDGssZrXzTUXLvtV3YJQkKdrkHkXw20JMOckkQBn4vw4), 11 janvier 2021, consulté le 7 mars 2023  
@@ -79,7 +103,8 @@ Sécurité:
 [3] Matteo Duò, [How to Choose the Right SMTP Port (Port 25, 587, 465, or 2525)](https://kinsta.com/blog/smtp-port/), 5 octobre 2022, consulté le 7 mars 2023  
 [4] Wikipedia, [Sendmail](https://fr.wikipedia.org/w/index.php?title=Sendmail&oldid=189441629), mis à jour le premier janvier 2022, consulté le 7 mars 2023  
 [5] Postfix, [Postfix](https://www.postfix.org/), consulté le 7 mars 2023  
-[6] qmail, [qmail](https://fr.wikipedia.org/w/index.php?title=Qmail&oldid=201568857), 20 février 2023, consulté le 8 mars 2023  
-[7] Fetchmail, [Fetchmail](https://www.fetchmail.info/), 26 février 2023, consulté le 8 mars 2023  
-[8] Ubuntu-fr, [Postfix: agent de transfert de courriel (SMTP)](https://doc.ubuntu-fr.org/postfix), dernière modification le 11 septembre 2022, consulté le 9 mars 2023  
-[9] Sefran, [Installer un serveur de courriel avec postfix, procmail et fetchmail](https://doc.ubuntu-fr.org/serveur_mail_avec_postfix_et_fetchmail), dernière modification le 2 mars 2023, consulté le 9 mars 2023 
+[6] Exim, [Exim](https://www.exim.org/), consulté le 3 août 2023  
+[7] qmail, [qmail](https://fr.wikipedia.org/w/index.php?title=Qmail&oldid=201568857), 20 février 2023, consulté le 8 mars 2023  
+[8] Fetchmail, [Fetchmail](https://www.fetchmail.info/), 26 février 2023, consulté le 8 mars 2023  
+[9] Ubuntu-fr, [Postfix: agent de transfert de courriel (SMTP)](https://doc.ubuntu-fr.org/postfix), dernière modification le 11 septembre 2022, consulté le 9 mars 2023  
+[10] Sefran, [Installer un serveur de courriel avec postfix, procmail et fetchmail](https://doc.ubuntu-fr.org/serveur_mail_avec_postfix_et_fetchmail), dernière modification le 2 mars 2023, consulté le 9 mars 2023 
