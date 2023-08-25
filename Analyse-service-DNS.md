@@ -57,9 +57,15 @@ Bind choisi pour sa polyvalence et respect des critères.
 
 # Bibliographie
 [1] S. Bortzmeyer, [Il n'existe pas de TLD interne standard](https://www.bortzmeyer.org/pas-de-tld-interne.html), 25 octobre 2019.
+
 [2] Justin Ellingwood, Digital Ocean, [Tutorial : A Comparison of DNS Server Types](https://www.digitalocean.com/community/tutorials/a-comparison-of-dns-server-types-how-to-choose-the-right-dns-configuration), 1 juillet 2014.
+
 [3] Wikipedia, [DMZ (Computing)](https://en.wikipedia.org/wiki/DMZ_(computing)), version du 27 janvier 2023.
+
 [4] Patton et al., IETF, RFC1035/STD13, Domain names : Implementation and specifications, nov. 1987, dernière mise à jour : janv. 2020.
+
 [5] Patton et al., IETF, [RFC2182/BCP16 : Selection and operation of secondary DNS servers](https://datatracker.ietf.org/doc/rfc2182/), juil. 1997, dernière mise à jour : mars 2016.
+
 [6] Sean Michaël Kerner, Internet News, [The Trouble With BIND DNS Servers](https://www.internetnews.com/security/the-trouble-with-bind-dns-servers/), 20 nov. 2007.
+
 [7] Wikipedia, [Comparison of DNS server softwares](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software), version du 24 janvier 2023.
