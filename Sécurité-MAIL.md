@@ -296,7 +296,33 @@ Le certificat doit être renouvelé tout les 3 mois via cette commande: `sudo ce
 Il faut vérifier une fois par semaine si Amavis n'a pas mis à jour sa base de données via la commande `freshclam`.  
 La dernière version sera automatiquement téléchargée et installée.
 
+# Risques résiduels
+Il s'agit des risques et dangers potentiels qui peuvent survenir malgré la mise en place de la sécurité.  
+Ceux-ci peuvent être:
+- Nouvelles vulnérabilités: bien que nos services soient sécurisés, des failles pourraient apparaitre dans le futur. Pour y remédier, il vaut mieux surveiller les mises à jours logiciels de nos services.
+- Ingénierie sociale: c'est une pratique de manipulation psychologique à des fins d'escroquerie. Ce risque dépend des utilisateurs/employés de Woodytoys peu attentifs ou mal intentionnés.
+- Configuration trop faible: si nos configurations (Dovecot, Postfix, SpamAssassin et ClamAV) ne sont pas suffisantes, des failles pourraient en découler.
+- Attaque zero day: une attaque informatique qui survient lorsqu'une vulnérabilité n'a pas encore été découverte et qu'aucun correctif n'est prévu pour la contrer.
+- Défaillances humaines: il est tout à fait probable qu'un problème survienne suite à une erreur du personnel. Par exemple: une fuite de données involontaire ou une négligence de sécurité.
+
+Pour réduire ces risques persistants, il est crucial de maintenir les logiciels à jour, de rester vigilant face aux alertes de sécurité, de sensibiliser les utilisateurs aux bonnes pratiques de sécurité, et d'établir une solide stratégie de sauvegarde. Une surveillance constante de la sécurité et la réalisation de tests de pénétration peuvent aussi contribuer à repérer et à réduire les vulnérabilités éventuelles.
+
+# Validation
+Afin de vérifier nos services mail, nous allons tester le filtre anti-spam de SpamAssassin avec GTUBE (Generic Test for Unsolicited Bulk Email) fourni par la [documentation officielle](https://spamassassin.apache.org/gtube/) de leur site.  
+Lors d'un envoi d'un mail qui contient le GTUBE, le serveur mail doit détecter le contenu comme du spam et agir en conséquence (mise en quarantaine, suppression ou autorisation avec en-tête personnalisé). Si ce n'est pas le cas, le filtre spam est mal configuré.  
+
+Pour vérifier l'antivirus, EICAR propose un fichier test pour vérifier les antivirus présents dans des mails. Il suffit d'envoyer un mail contenant ce fichier (il peut être en txt, zip, .com) vers notre serveur et celui-ci sera intercepté et supprimé.  
+Pour en être sûr, les logs de postfix indiqueront la suppression du mail pour risque d'infection.  
+
+Il existe également des services tiers pour vérifier que notre mail marche correctement, ici nous emploierons [MXtoolbox](https://mxtoolbox.com/emailhealth/l2-chris.ephec-ti.be/). Si tout se déroule correctement, le site devrait afficher ceci:   
+![image](https://github.com/Altiimax/WoodyToys2023/assets/64019350/945f4771-633f-41e2-abe8-cf87805943a9)
+
+
+
 # Bibliographie
 https://wiki.archlinux.org/title/Amavis  
 https://upcloud.com/resources/tutorials/secure-postfix-using-lets-encrypt
 https://docs.digitalocean.com/support/how-can-i-renew-lets-encrypt-certificates/
+https://www.eicar.org/download-anti-malware-testfile/
+https://www.kaspersky.fr/resource-center/definitions/what-is-social-engineering
+https://spamassassin.apache.org/gtube/
